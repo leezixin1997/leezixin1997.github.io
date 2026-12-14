@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>李子昕｜LEE ZI XIN</title>
-  <meta name="description" content="你的名字的個人網站：研究、專案與聯絡方式">
+  <meta name="description" content="李子昕 LEE ZI XIN 的個人網站：學術研究、發表與攝影作品">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -20,7 +20,6 @@
         <ul class="nav-links">
           <li><a href="#about">關於我</a></li>
           <li><a href="#research">學術研究</a></li>
-          <li><a href="#projects">發表</a></li>
           <li><a href="#photography">攝影</a></li>
           <li><a href="#contact">聯絡</a></li>
           <li><button id="theme-toggle" aria-label="切換深色模式">🌙</button></li>
@@ -30,16 +29,18 @@
   </header>
 
   <main>
-    <!-- ===== 首頁大標 ===== -->
+    <!-- ===== 首頁大標（背景照片：images/hero-bg.jpg，透明度在 style.css 的 --hero-opacity 調整） ===== -->
     <section id="home" class="hero">
       <div class="container hero-inner">
-        <img src="images/avatar.jpg" alt="大頭照" class="avatar" onerror="this.style.display='none'">
+        <img src="images/20260524_154507368.jpg" alt="李子昕大頭照" class="avatar protected"
+          onerror="this.style.display='none'">
         <div>
           <h1>你好，我是 <span class="accent">李子昕</span></h1>
-          <p class="subtitle">一個博士生 一個地理學家 一個攝影師</p>
+          <p class="subtitle">一個博士生 · 一個地理學家 · 一個攝影師</p>
           <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">看我的專案</a>
-            <a href="leezixin1997.github.io/CV_LEEZIXIN__2026.pdf" class="btn btn-outline" target="_blank">我的 CV</a>
+            <a href="#research" class="btn btn-primary">看我的研究</a>
+            <a href="#photography" class="btn btn-outline">看我的攝影</a>
+            <a href="CV_LEEZIXIN__2026.pdf" class="btn btn-outline" target="_blank">我的 CV</a>
           </div>
         </div>
       </div>
@@ -49,208 +50,197 @@
     <section id="about">
       <div class="container">
         <h2>關於我</h2>
-        <p>
-          一位來自馬來西亞的台大地理系博士生
-          熱愛觀察，喜愛記錄。探索自然的議題，融入作為人的思維。
-        </p>
-        <div class="skills">
-          <span>MATLAB</span><span>Python</span><span>GIS (including QGIS and ArcGIS)</span>
-          </p>
-          <span>Structure from Motion (including Metashape, Pix4D and Context Capture)</span><span>GNSS data
-            processing</span>
-          </p>
-          <span>Numerical Model (including dislocation model, backslip model, GNSS timeseries model)</span>
+
+        <!-- 左邊文字、右邊照片（照片：images/about.jpg） -->
+        <div class="about-grid">
+          <div class="about-text">
+            <p>一位來自馬來西亞的台大地理系博士生。</p>
+            <p>熱愛觀察，喜愛記錄。探索自然的議題，融入作為人的思維。</p>
+
+            <h3 class="sub-title">專長 Skills</h3>
+            <div class="skills">
+              <span>MATLAB</span>
+              <span>Python</span>
+              <span>GIS (QGIS, ArcGIS)</span>
+              <span>Structure from Motion (Metashape, Pix4D, ContextCapture)</span>
+              <span>GNSS data processing</span>
+              <span>Numerical Model (dislocation, backslip, GNSS time-series)</span>
+            </div>
+          </div>
+
+          <figure class="about-photo protected-wrap">
+            <img src="images/about.jpg" alt="李子昕的照片" class="protected"
+              onerror="this.parentElement.style.display='none'">
+          </figure>
         </div>
-        <h2>學歷 Education</h2>
-        <ol class="pub-list">
+
+        <h3 class="sub-title">學歷 Education</h3>
+        <ul class="timeline">
           <li>
-            馬來西亞新山寬柔中學 [2010/01-2015/12]
+            <span class="time">2022/09 – 至今</span>
+            <span class="what">國立台灣大學 地理環境資源學系 博士候選人</span>
           </li>
           <li>
-            國立高雄師範大學地理學系-大學部 [2016/09-2020/08]
+            <span class="time">2020/09 – 2022/08</span>
+            <span class="what">國立台灣大學 地理環境資源學系 碩士班</span>
           </li>
           <li>
-            國立台灣大學地理環境資源學系-碩士班 [2020/09-2022/08]
+            <span class="time">2016/09 – 2020/08</span>
+            <span class="what">國立高雄師範大學 地理學系 學士班</span>
           </li>
           <li>
-            國立台灣大學地理環境資源學系-博士候選人 [2022/09-present]
+            <span class="time">2010/01 – 2015/12</span>
+            <span class="what">馬來西亞新山寬柔中學</span>
           </li>
-        </ol>
+        </ul>
       </div>
     </section>
 
-
-    <!-- ===== 專案 ===== -->
-    <section id="projects">
-      <div class="container">
-        <h2>專案</h2>
-        <div class="grid">
-          <!-- 複製一整個 <article> 區塊就能新增一個專案 -->
-          <article class="card project">
-            <img src="images/project1.png" alt="專案一截圖" onerror="this.remove()">
-            <h3>專案名稱一</h3>
-            <p>簡短描述這個專案的目的與成果。</p>
-            <div class="tags"><span>MATLAB</span><span>資料處理</span></div>
-            <a href="https://github.com/你的帳號/專案repo" target="_blank">查看原始碼 →</a>
-          </article>
-          <article class="card project">
-            <img src="images/project2.png" alt="專案二截圖" onerror="this.remove()">
-            <h3>專案名稱二</h3>
-            <p>簡短描述這個專案的目的與成果。</p>
-            <div class="tags"><span>Python</span><span>視覺化</span></div>
-            <a href="#" target="_blank">查看詳情 →</a>
-          </article>
-          <article class="card project">
-            <img src="images/project3.png" alt="專案三截圖" onerror="this.remove()">
-            <h3>專案名稱三</h3>
-            <p>簡短描述這個專案的目的與成果。</p>
-            <div class="tags"><span>Android</span><span>遊戲</span></div>
-            <a href="#" target="_blank">查看詳情 →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 發表 ===== -->
+    <!-- ===== 學術研究 ===== -->
     <section id="research" class="alt-bg">
       <div class="container">
-        <h2>發表文章 Published paper</h2>
+        <h2>學術研究</h2>
+
+        <h3 class="sub-title">發表文章 Publications</h3>
         <ol class="pub-list">
           <li>
-            <strong>Lee, Z.</strong>, Chuang, R.Y., Wang, IT., Chen, L., Chang, W.-L., Chiu, C.-Y., Ching, K.-E., Guo,
-            S.-W. & Chen, C.-L. Fast report: surface deformation associated with the 2025 Dapu earthquake.
-            <em>Terr Atmos Ocean Sci 36, 11 (2025)</em>. <a href="#">https://doi.org/10.1007/s44195-025-00090-0</a>
+            <strong>Lee, Z.</strong>, Chuang, R.Y., Wang, I.-T., Chen, L., Chang, W.-L., Chiu, C.-Y., Ching, K.-E., Guo,
+            S.-W. & Chen, C.-L. (2025). Fast report: surface deformation associated with the 2025 Dapu earthquake.
+            <em>Terrestrial, Atmospheric and Oceanic Sciences, 36, 11</em>.
+            <a href="https://doi.org/10.1007/s44195-025-00090-0" target="_blank">[DOI]</a>
           </li>
           <li>
-            Neha, Chuang, R.Y., Nishimura, T., <strong>Lee, Z.</strong> & Gao, J.-C. Balancing of Geodetic and Seismic
-            Moment Rates and Its Implications for Probabilistic Seismic Hazard Analysis in Taiwan. (2025)
-            <em>Earth, Planets and Space. 77 (1), 125</em>. <a href="#">[連結]</a>
+            Neha, Chuang, R.Y., Nishimura, T., <strong>Lee, Z.</strong> & Gao, J.-C. (2025). Balancing of Geodetic and
+            Seismic Moment Rates and Its Implications for Probabilistic Seismic Hazard Analysis in Taiwan.
+            <em>Earth, Planets and Space, 77(1), 125</em>.
+            <!-- 把 # 換成文章網址 -->
+            <a href="#" target="_blank">[連結]</a>
           </li>
           <li>
-            Chuang, R.Y., <strong>Lee, Z.</strong> , Chiang, C.-J., Lin, L.-C. J., Chen, L., Jiang, Y.-W., Chao, C.-M.,
-            Lin, G.-P. & Wang, I-T. Surface Ruptures of the 2022 Guanshan–Chihshang Earthquake Sequence, Eastern Taiwan:
-            Implications for Fault Behavior and Recurrence.
-            <em>Bulletin of the Seismological Society of America, 116 (1), 94-110. (2026)</em>. <a
-              href="#">https://doi.org/10.1785/0120250120</a>
+            Chuang, R.Y., <strong>Lee, Z.</strong>, Chiang, C.-J., Lin, L.-C. J., Chen, L., Jiang, Y.-W., Chao, C.-M.,
+            Lin, G.-P. & Wang, I-T. (2026). Surface Ruptures of the 2022 Guanshan–Chihshang Earthquake Sequence,
+            Eastern Taiwan: Implications for Fault Behavior and Recurrence.
+            <em>Bulletin of the Seismological Society of America, 116(1), 94–110</em>.
+            <a href="https://doi.org/10.1785/0120250120" target="_blank">[DOI]</a>
           </li>
           <li>
-            Chuang, R.Y., Lin, G.-P., Ching, K.-E., Neha N., Tsai, P.-C., Chang, W.-L., Chiu, C.-Y., <strong>Lee,
-              Z.</strong>, Kuo, S.-W., GAO, J. C., Johnson, K. J. Geodetically constrained fault-slip rates to improve
-            seismic hazard assessment in the 2025 Taiwan Earthquake Model
-            <em>(2026)</em>. <a href="#">https://doi.org/10.2139/ssrn.5985162</a>
+            Chuang, R.Y., Lin, G.-P., Ching, K.-E., Neha N., Tsai, P.-C., Chang, W.-L., Chiu, C.-Y.,
+            <strong>Lee, Z.</strong>, Kuo, S.-W., Gao, J.-C. & Johnson, K. J. (2026). Geodetically constrained
+            fault-slip rates to improve seismic hazard assessment in the 2025 Taiwan Earthquake Model.
+            <em>SSRN preprint</em>.
+            <a href="https://doi.org/10.2139/ssrn.5985162" target="_blank">[DOI]</a>
           </li>
           <li>
-            郭勝煒, 莊昀叡, <strong>李子昕</strong>, 邱紀瑜, 陳宏宇, 張午龍, 景國恩, 陳建良。利用大地測量資料探討2024年花蓮地震之震源特性。
-            <em>經濟部地質調查及礦業管理中心特刊 1, 93-106(2025)</em>. <a
-              href="#">https://twgeoref.gsmma.gov.tw/GipOpenWeb/imgAction?f=/2025/202515365/f1775011329378.pdf</a>
+            郭勝煒、莊昀叡、<strong>李子昕</strong>、邱紀瑜、陳宏宇、張午龍、景國恩、陳建良（2025）。利用大地測量資料探討2024年花蓮地震之震源特性。
+            <em>經濟部地質調查及礦業管理中心特刊，1，93–106</em>。
+            <a href="https://twgeoref.gsmma.gov.tw/GipOpenWeb/imgAction?f=/2025/202515365/f1775011329378.pdf"
+              target="_blank">[PDF]</a>
           </li>
           <li>
-            <strong>Lee, Z.</strong>Estimating the multidecadal erosional pattern of the Lichi Badland by using
-            historical
-            aerial photos.
-            <em>Master's thesis, National Taiwan University (2022)</em>. <a
-              href="#">https://doi.org/10.6342/NTU202202941</a>(in Chinese)
+            <strong>Lee, Z.</strong> (2022). Estimating the multidecadal erosional pattern of the Lichi Badland by
+            using historical aerial photos.
+            <em>Master's thesis, National Taiwan University</em> (in Chinese).
+            <a href="https://doi.org/10.6342/NTU202202941" target="_blank">[DOI]</a>
           </li>
         </ol>
 
-        <h2>學術合作與經歷 Research work and coorperation</h2>
+        <h3 class="sub-title">學術合作與經歷 Research Experience &amp; Cooperation</h3>
         <ol class="pub-list">
+          <li>Exchange research at Indiana University, Bloomington, U.S. (2025/04–2025/08)</li>
+          <!-- 原本這一行和上一行重複，請改成正確的經歷或刪除 -->
+          <li>Exchange research at Indiana University, Bloomington, U.S. (2025/04–2025/08)</li>
           <li>
-            Exchange research at Indiana University, Bloomington, U. S. (2025/04-2025/08)
-          </li>
-          Exchange research at Indiana University, Bloomington, U. S. (2025/04-2025/08)
-          </li>
-          Ya-Shien Lin, Brian J Yanites, <strong>Zixin Lee</strong>, Ray Y Chuang. From Fault to Flood: Quantifying the
-          Emergence and Mass Balance of a Cascading Hazard Following an Earthquake and Successive Storms in Taiwan.
-          <em>AGU Fall Meeting Abstracts, 2025</em>. <a
-            href="#">https://scixplorer.org/abs/2025AGUFMEP31F1723L/abstract?fromADS=true&ads_compat=1</a>
+            Ya-Shien Lin, Brian J. Yanites, <strong>Zixin Lee</strong>, Ray Y. Chuang. From Fault to Flood: Quantifying
+            the Emergence and Mass Balance of a Cascading Hazard Following an Earthquake and Successive Storms in
+            Taiwan. <em>AGU Fall Meeting Abstracts, 2025</em>.
+            <a href="https://scixplorer.org/abs/2025AGUFMEP31F1723L/abstract" target="_blank">[Abstract]</a>
           </li>
         </ol>
 
-        <h2>學術活動參與 Conference and workshop participants</h2>
-        <ol class="pub-list">
-          <li>
-            2020 Geography Conference Organizing Committee (poster)
+        <h3 class="sub-title">學術活動參與 Conferences &amp; Workshops</h3>
+        <ul class="timeline compact">
+          <li><span class="time">2026</span><span class="what">Japan Geoscience Union Meeting, Tokyo, JP (poster)</span>
           </li>
-          <li>
-            2020 Geography Conference Organizing Committee (poster)
+          <li><span class="time">2024</span><span class="what">Taiwan-Japan-New Zealand Seismic Hazard Assessment
+              Meeting, Kanazawa, JP (poster)</span></li>
+          <li><span class="time">2024</span><span class="what">Annual Conference of Geological Society Located in Taipei
+              &amp; Chinese Taipei Geophysical Society (poster)</span></li>
+          <li><span class="time">2024</span><span class="what">Geography Conference Organizing Committee (oral)</span>
           </li>
-          <li>
-            2021 Annual Conference of Geological Society Located in Taipei & Chinese Taipei Geophysical Society (poster)
+          <li><span class="time">2023</span><span class="what">Taiwan-Japan-New Zealand Seismic Hazard Assessment
+              Meeting, Napier, NZ (poster)</span></li>
+          <li><span class="time">2023</span><span class="what">The 6th Japan-Taiwan Workshop on Crustal Dynamics
+              (JTWCD6), Nara, JP (oral)</span></li>
+          <li><span class="time">2023</span><span class="what">Annual Conference of Geological Society Located in Taipei
+              &amp; Chinese Taipei Geophysical Society (poster)</span></li>
+          <li><span class="time">2023</span><span class="what">Geography Conference Organizing Committee (oral)</span>
           </li>
-          <li>
-            2022 Geography Conference Organizing Committee (oral)
+          <li><span class="time">2022</span><span class="what">Taiwan Geoscience Assembly (TGA) (poster)</span></li>
+          <li><span class="time">2022</span><span class="what">Geography Conference Organizing Committee (oral)</span>
           </li>
-          <li>
-            2022 Taiwan Geoscience Assembly (TGA) (poster)
+          <li><span class="time">2021</span><span class="what">Annual Conference of Geological Society Located in Taipei
+              &amp; Chinese Taipei Geophysical Society (poster)</span></li>
+          <li><span class="time">2020</span><span class="what">Geography Conference Organizing Committee (poster)</span>
           </li>
-          <li>
-            2023 Geography Conference Organizing Committee (oral)
+          <!-- 原本 2020 這一行出現兩次，請確認是否有另一場活動 -->
+          <li><span class="time">2020</span><span class="what">Geography Conference Organizing Committee (poster)</span>
           </li>
-          <li>
-            2023 Annual Conference of Geological Society Located in Taipei & Chinese Taipei Geophysical Society (poster)
-          </li>
-          <li>
-            2023 The 6th Japan-Taiwan Workshop on Crustal Dynamics (JTWCD6) in Nara, JP (oral)
-          </li>
-          <li>
-            2023 Taiwan-Japan-New Zealand Seismic Hazard Assessment meeting in Napier, NZ (poster)
-          </li>
-          <li>
-            2024 Geography Conference Organizing Committee (oral)
-          </li>
-          <li>
-            2024 Annual Conference of Geological Society Located in Taipei & Chinese Taipei Geophysical Society (poster)
-          </li>
-          <li>
-            2024 Taiwan-Japan-New Zealand Seismic Hazard Assessment meeting in Kanazawa, JP (poster)
-          </li>
-          <li>
-            2026 Japan Geoscience Union meeting in Tokyo, JP (poster)
-          </li>
-        </ol>
+        </ul>
 
-        <h2>得獎 Award</h2>
-        <ol class="pub-list">
-          <li>
-            國立台灣大學勤學獎學金 Doctoral Students Scholarship
+        <h3 class="sub-title">獲獎 Awards</h3>
+        <ul class="award-list">
+          <li>國立台灣大學勤學獎學金<br><small>Doctoral Students Scholarship, NTU</small></li>
+          <li>國立台灣大學地理環境資源學系正泓拔尖紮根發展基金博士班學生獎學金<br><small>Doctoral Students Scholarship, Dept. of Geography, NTU</small>
           </li>
-          <li>
-            國立台灣大學地理環境資源學系正泓拔尖紮根發展基金博士班學生獎學金 Doctoral Students Scholarship
-          </li>
-          <li>
-            國立臺灣大學優秀境外學位生續讀獎勵金 NTU Loyalty Award for Overseas Degree Students
-          </li>
-          <li>
-            阮維周學術論文獎 National International Academic Honorary Award
-          </li>
-          <li>
-            2023年地質地物年會學生論文海報-佳作 Honorable Mention, 2023 Annual Conference of Geological Society Located in Taipei &
-            Chinese Taipei Geophysical Society poster section
-          </li>
-        </ol>
+          <li>國立臺灣大學優秀境外學位生續讀獎勵金<br><small>NTU Loyalty Award for Overseas Degree Students</small></li>
+          <li>阮維周學術論文獎<br><small>National International Academic Honorary Award</small></li>
+          <li>2023 年地質地物年會學生論文海報 佳作<br><small>Honorable Mention, Poster Session, 2023 Annual Conference of Geological
+              Society Located in Taipei &amp; Chinese Taipei Geophysical Society</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 攝影 Gallery（照片清單在 script.js 最上面的 photos 設定） ===== -->
+    <section id="photography">
+      <div class="container">
+        <h2>攝影 Photography</h2>
+        <p class="section-intro">用鏡頭記錄地景與生活。<a href="https://www.instagram.com/bunzx_photo/" target="_blank">更多作品在
+            Instagram →</a></p>
+        <div class="gallery-filters" id="gallery-filters"></div>
+        <div class="gallery" id="gallery"></div>
       </div>
     </section>
 
     <!-- ===== 聯絡 ===== -->
-    <section id="contact">
+    <section id="contact" class="alt-bg">
       <div class="container contact">
         <h2>聯絡我</h2>
         <p>歡迎來信討論合作或任何問題。</p>
         <div class="contact-links">
-          <a href="d11228002@ntu.edu.tw">📪 Email</a>
+          <a href="mailto:d11228002@ntu.edu.tw">📪 Email</a>
           <a href="https://github.com/leezixin1997" target="_blank">💻 GitHub</a>
-          <a href="https://scholar.google.com/citations?user=F9U5qR0AAAAJ&hl" target="_blank">🎓 Google Scholar</a>
+          <a href="https://scholar.google.com/citations?user=F9U5qR0AAAAJ" target="_blank">🎓 Google Scholar</a>
           <a href="https://www.linkedin.com/in/zi-xin-lee-8b9a7b160/" target="_blank">🔗 LinkedIn</a>
-          <a href="https://www.instagram.com/bunzx_photo/" target="_blank">📧 Photo_IG</a>
+          <a href="https://www.instagram.com/bunzx_photo/" target="_blank">📷 Instagram</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ===== 燈箱（點照片放大時出現） ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="關閉">✕</button>
+    <button class="lb-prev" aria-label="上一張">‹</button>
+    <figure class="lb-figure protected-wrap">
+      <img id="lb-img" class="protected" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="下一張">›</button>
+  </div>
+
   <footer>
     <div class="container">
-      © <span id="year"></span> 你的名字 · 架設於 GitHub Pages
+      © <span id="year"></span> 李子昕 LEE ZI XIN · 所有照片版權所有，未經同意請勿轉載
     </div>
   </footer>
 

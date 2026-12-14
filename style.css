@@ -8,6 +8,7 @@
   --card: #ffffff;
   --border: #e3e8ee;
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --hero-opacity: 0.30;
 }
 [data-theme="dark"] {
   --bg: #0f172a;
@@ -18,6 +19,7 @@
   --card: #1b2741;
   --border: #2a3754;
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --hero-opacity: 0.22;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,7 +60,22 @@ h2::after {
 .menu-toggle { display: none; }
 
 /* ===== 首頁大標 ===== */
-.hero { padding: 6rem 0 5rem; }
+.hero {
+  position: relative; overflow: hidden;
+  padding: 7rem 0 6rem;
+}
+/* 背景照片：換照片改 url()，調透明度改 --hero-opacity（0 = 全透明，1 = 不透明） */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: url("images/hero-bg.jpg") center / cover no-repeat;
+  opacity: var(--hero-opacity);
+}
+/* 底部漸層，讓照片自然融入下一區 */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(to bottom, transparent 55%, var(--bg));
+}
+.hero-inner { position: relative; z-index: 1; }
 .hero-inner { display: flex; align-items: center; gap: 2.5rem; }
 .avatar {
   width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
@@ -109,6 +126,110 @@ footer {
   border-top: 1px solid var(--border); font-size: 0.9rem;
 }
 
+/* ===== 小標題、段落間距 ===== */
+.sub-title {
+  font-size: 1.2rem; margin: 2.75rem 0 1rem;
+  padding-left: 0.75rem; border-left: 4px solid var(--accent);
+}
+.about-text p { margin-bottom: 0.5rem; }
+.section-intro { color: var(--muted); margin-bottom: 1.5rem; }
+
+/* ===== 關於我：文字＋照片 ===== */
+.about-grid {
+  display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem; align-items: start;
+}
+.about-grid .sub-title { margin-top: 1.75rem; }
+.about-photo { margin: 0; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+
+/* ===== 時間軸（學歷、研討會） ===== */
+.timeline { list-style: none; border-left: 2px solid var(--border); margin-left: 0.4rem; }
+.timeline li {
+  position: relative; display: grid; grid-template-columns: 170px 1fr; gap: 1rem;
+  padding: 0.7rem 0 0.7rem 1.5rem;
+}
+.timeline li + li { border-top: 1px dashed var(--border); }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 1.2rem;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+}
+.alt-bg .timeline li::before { background: var(--bg-alt); }
+.timeline .time { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.timeline.compact li { grid-template-columns: 70px 1fr; padding: 0.45rem 0 0.45rem 1.5rem; }
+.timeline.compact li::before { top: 0.95rem; }
+
+/* ===== 發表、獲獎列表 ===== */
+.pub-list li { padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.pub-list li:last-child { border-bottom: none; }
+.award-list { list-style: none; display: grid; gap: 0.75rem; }
+.award-list li {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 0.8rem 1.1rem 0.8rem 2.6rem; position: relative;
+}
+.award-list li::before { content: "🏅"; position: absolute; left: 0.9rem; top: 0.8rem; }
+.award-list small { color: var(--muted); }
+
+/* ===== 攝影 Gallery ===== */
+.gallery-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.gallery-filters button {
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  padding: 0.35rem 1rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem;
+}
+.gallery-filters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.gallery { columns: 3 260px; column-gap: 1rem; }
+.gallery-item {
+  break-inside: avoid; margin: 0 0 1rem; position: relative;
+  border-radius: 10px; overflow: hidden; cursor: zoom-in;
+}
+.gallery-item img { width: 100%; display: block; transition: transform 0.4s; }
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-item figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding: 2rem 1rem 0.75rem; color: #fff; font-size: 0.9rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  display: flex; flex-direction: column; opacity: 0; transition: opacity 0.3s;
+}
+.gallery-item:hover figcaption { opacity: 1; }
+.gallery-item figcaption .cap-place { font-weight: 600; }
+/* 相機 icon + 設備名稱 */
+.cap-device { display: inline-flex; align-items: center; gap: 0.35rem; opacity: 0.85; font-size: 0.8rem; }
+.cap-device .icon { flex-shrink: 0; }
+.lb-figure figcaption { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+/* ===== 燈箱 ===== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000; display: none;
+  background: rgba(0, 0, 0, 0.92); align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lb-figure { margin: 0; position: relative; max-width: 88vw; text-align: center; }
+.lb-figure img { max-width: 88vw; max-height: 82vh; display: block; margin: 0 auto; }
+.lb-figure figcaption { color: #ddd; margin-top: 0.75rem; font-size: 0.95rem; }
+.lb-close, .lb-prev, .lb-next {
+  position: absolute; background: none; border: none; color: #fff; cursor: pointer; z-index: 3;
+  opacity: 0.75; font-size: 2.5rem; padding: 1rem;
+}
+.lb-close:hover, .lb-prev:hover, .lb-next:hover { opacity: 1; }
+.lb-close { top: 0.5rem; right: 1rem; font-size: 1.8rem; }
+.lb-prev { left: 0.5rem; }
+.lb-next { right: 0.5rem; }
+/* 燈箱浮水印（不要的話整段刪掉） */
+.lightbox .lb-figure::before {
+  content: "© LEE ZI XIN"; position: absolute; right: 12px; bottom: 2.6rem; z-index: 2;
+  color: rgba(255, 255, 255, 0.55); font-size: 0.85rem; letter-spacing: 0.1em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); pointer-events: none;
+}
+
+/* ===== 照片保護：不能拖曳、不能長按存檔、不能選取 ===== */
+img.protected {
+  -webkit-user-drag: none; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; pointer-events: none;
+}
+/* 照片上方蓋一層透明保護膜，右鍵點到的是膜而不是照片 */
+.protected-wrap { position: relative; }
+.protected-wrap::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+
 /* ===== 手機版 ===== */
 @media (max-width: 720px) {
   .menu-toggle { display: block; }
@@ -121,4 +242,9 @@ footer {
   .hero-inner { flex-direction: column; text-align: center; }
   .hero-buttons { justify-content: center; }
   .hero h1 { font-size: 1.9rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo { max-width: 320px; margin: 0 auto; order: -1; }
+  .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .timeline.compact li { grid-template-columns: 1fr; }
+  .lb-prev, .lb-next { font-size: 2rem; padding: 0.5rem; }
 }
