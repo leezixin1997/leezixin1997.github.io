@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>你的名字｜個人網站</title>
+  <meta name="description" content="你的名字的個人網站：研究、專案與聯絡方式">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 導覽列 ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">你的名字</a>
+      <nav>
+        <button class="menu-toggle" aria-label="開啟選單">☰</button>
+        <ul class="nav-links">
+          <li><a href="#about">關於我</a></li>
+          <li><a href="#research">研究</a></li>
+          <li><a href="#projects">專案</a></li>
+          <li><a href="#publications">發表</a></li>
+          <li><a href="#contact">聯絡</a></li>
+          <li><button id="theme-toggle" aria-label="切換深色模式">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 首頁大標 ===== -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <img src="images/avatar.jpg" alt="大頭照" class="avatar"
+             onerror="this.style.display='none'">
+        <div>
+          <h1>你好，我是 <span class="accent">你的名字</span></h1>
+          <p class="subtitle">職稱 / 學校或單位 · 研究領域一句話介紹</p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">看我的專案</a>
+            <a href="files/CV.pdf" class="btn btn-outline" target="_blank">下載 CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 關於我 ===== -->
+    <section id="about">
+      <div class="container">
+        <h2>關於我</h2>
+        <p>
+          在這裡寫一段自我介紹：你的背景、目前在做什麼、對什麼主題有興趣。
+          兩到三段就夠了，讓第一次來的人能快速認識你。
+        </p>
+        <div class="skills">
+          <span>MATLAB</span><span>Python</span><span>QGIS</span>
+          <span>技能 4</span><span>技能 5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 研究方向 ===== -->
+    <section id="research" class="alt-bg">
+      <div class="container">
+        <h2>研究方向</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>研究主題 A</h3>
+            <p>用一兩句話說明這個主題在做什麼、使用了什麼資料或方法。</p>
+          </div>
+          <div class="card">
+            <h3>研究主題 B</h3>
+            <p>用一兩句話說明這個主題在做什麼、使用了什麼資料或方法。</p>
+          </div>
+          <div class="card">
+            <h3>研究主題 C</h3>
+            <p>用一兩句話說明這個主題在做什麼、使用了什麼資料或方法。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 專案 ===== -->
+    <section id="projects">
+      <div class="container">
+        <h2>專案</h2>
+        <div class="grid">
+          <!-- 複製一整個 <article> 區塊就能新增一個專案 -->
+          <article class="card project">
+            <img src="images/project1.png" alt="專案一截圖" onerror="this.remove()">
+            <h3>專案名稱一</h3>
+            <p>簡短描述這個專案的目的與成果。</p>
+            <div class="tags"><span>MATLAB</span><span>資料處理</span></div>
+            <a href="https://github.com/你的帳號/專案repo" target="_blank">查看原始碼 →</a>
+          </article>
+          <article class="card project">
+            <img src="images/project2.png" alt="專案二截圖" onerror="this.remove()">
+            <h3>專案名稱二</h3>
+            <p>簡短描述這個專案的目的與成果。</p>
+            <div class="tags"><span>Python</span><span>視覺化</span></div>
+            <a href="#" target="_blank">查看詳情 →</a>
+          </article>
+          <article class="card project">
+            <img src="images/project3.png" alt="專案三截圖" onerror="this.remove()">
+            <h3>專案名稱三</h3>
+            <p>簡短描述這個專案的目的與成果。</p>
+            <div class="tags"><span>Android</span><span>遊戲</span></div>
+            <a href="#" target="_blank">查看詳情 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 發表 ===== -->
+    <section id="publications" class="alt-bg">
+      <div class="container">
+        <h2>發表與報告</h2>
+        <ol class="pub-list">
+          <li>
+            <strong>你的名字</strong>, 共同作者 (2026). 論文標題.
+            <em>期刊或研討會名稱</em>. <a href="#">[PDF]</a>
+          </li>
+          <li>
+            <strong>你的名字</strong>, 共同作者 (2025). 論文標題.
+            <em>期刊或研討會名稱</em>. <a href="#">[連結]</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 聯絡 ===== -->
+    <section id="contact">
+      <div class="container contact">
+        <h2>聯絡我</h2>
+        <p>歡迎來信討論合作或任何問題。</p>
+        <div class="contact-links">
+          <a href="mailto:you@example.com">📧 Email</a>
+          <a href="https://github.com/你的帳號" target="_blank">💻 GitHub</a>
+          <a href="https://scholar.google.com/" target="_blank">🎓 Google Scholar</a>
+          <a href="https://www.linkedin.com/" target="_blank">🔗 LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 你的名字 · 架設於 GitHub Pages
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
