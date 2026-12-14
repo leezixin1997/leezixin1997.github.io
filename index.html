@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>你的名字｜個人網站</title>
+  <title>李子昕｜LEE ZI XIN</title>
   <meta name="description" content="你的名字的個人網站：研究、專案與聯絡方式">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- ===== 導覽列 ===== -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="logo">你的名字</a>
+      <a href="#home" class="logo">李子昕 LEE ZI XIN</a>
       <nav>
         <button class="menu-toggle" aria-label="開啟選單">☰</button>
         <ul class="nav-links">
           <li><a href="#about">關於我</a></li>
-          <li><a href="#research">研究</a></li>
-          <li><a href="#projects">專案</a></li>
-          <li><a href="#publications">發表</a></li>
+          <li><a href="#research">學術研究</a></li>
+          <li><a href="#projects">發表</a></li>
+          <li><a href="#photography">攝影</a></li>
           <li><a href="#contact">聯絡</a></li>
           <li><button id="theme-toggle" aria-label="切換深色模式">🌙</button></li>
         </ul>
@@ -31,14 +33,13 @@
     <!-- ===== 首頁大標 ===== -->
     <section id="home" class="hero">
       <div class="container hero-inner">
-        <img src="images/avatar.jpg" alt="大頭照" class="avatar"
-             onerror="this.style.display='none'">
+        <img src="images/avatar.jpg" alt="大頭照" class="avatar" onerror="this.style.display='none'">
         <div>
-          <h1>你好，我是 <span class="accent">你的名字</span></h1>
-          <p class="subtitle">職稱 / 學校或單位 · 研究領域一句話介紹</p>
+          <h1>你好，我是 <span class="accent">李子昕</span></h1>
+          <p class="subtitle">一個博士生 一個地理學家 一個攝影師</p>
           <div class="hero-buttons">
             <a href="#projects" class="btn btn-primary">看我的專案</a>
-            <a href="files/CV.pdf" class="btn btn-outline" target="_blank">下載 CV</a>
+            <a href="leezixin1997.github.io/CV_LEEZIXIN__2026.pdf" class="btn btn-outline" target="_blank">我的 CV</a>
           </div>
         </div>
       </div>
@@ -49,36 +50,33 @@
       <div class="container">
         <h2>關於我</h2>
         <p>
-          在這裡寫一段自我介紹：你的背景、目前在做什麼、對什麼主題有興趣。
-          兩到三段就夠了，讓第一次來的人能快速認識你。
+          一位來自馬來西亞的台大地理系博士生
+          熱愛觀察，喜愛記錄。探索自然的議題，融入作為人的思維。
         </p>
         <div class="skills">
-          <span>MATLAB</span><span>Python</span><span>QGIS</span>
-          <span>技能 4</span><span>技能 5</span>
+          <span>MATLAB</span><span>Python</span><span>GIS (including QGIS and ArcGIS)</span>
+          </p>
+          <span>Structure from Motion (including Metashape, Pix4D and Context Capture)</span><span>GNSS data
+            processing</span>
+          </p>
+          <span>Numerical Model (including dislocation model, backslip model, GNSS timeseries model)</span>
+
+          <h2>學歷 Education</h2>
+          <ol class="pub-list">
+            <li>
+              馬來西亞新山寬柔中學 [2010/01-2015/12]
+            </li>
+            國立高雄師範大學地理學系-大學部 [2016/09-2020/08]
+            </li>
+            國立台灣大學地理環境資源學系-碩士班 [2020/09-2022/08]
+            </li>
+            國立台灣大學地理環境資源學系-博士候選人 [2022/09-present]
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ===== 研究方向 ===== -->
-    <section id="research" class="alt-bg">
-      <div class="container">
-        <h2>研究方向</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>研究主題 A</h3>
-            <p>用一兩句話說明這個主題在做什麼、使用了什麼資料或方法。</p>
-          </div>
-          <div class="card">
-            <h3>研究主題 B</h3>
-            <p>用一兩句話說明這個主題在做什麼、使用了什麼資料或方法。</p>
-          </div>
-          <div class="card">
-            <h3>研究主題 C</h3>
-            <p>用一兩句話說明這個主題在做什麼、使用了什麼資料或方法。</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ===== 專案 ===== -->
     <section id="projects">
@@ -112,17 +110,100 @@
     </section>
 
     <!-- ===== 發表 ===== -->
-    <section id="publications" class="alt-bg">
+    <section id="research" class="alt-bg">
       <div class="container">
-        <h2>發表與報告</h2>
+        <h2>發表文章 Published paper</h2>
         <ol class="pub-list">
           <li>
-            <strong>你的名字</strong>, 共同作者 (2026). 論文標題.
-            <em>期刊或研討會名稱</em>. <a href="#">[PDF]</a>
+            <strong>Lee, Z.</strong>, Chuang, R.Y., Wang, IT., Chen, L., Chang, W.-L., Chiu, C.-Y., Ching, K.-E., Guo,
+            S.-W. & Chen, C.-L. Fast report: surface deformation associated with the 2025 Dapu earthquake.
+            <em>Terr Atmos Ocean Sci 36, 11 (2025)</em>. <a href="#">https://doi.org/10.1007/s44195-025-00090-0</a>
           </li>
           <li>
-            <strong>你的名字</strong>, 共同作者 (2025). 論文標題.
-            <em>期刊或研討會名稱</em>. <a href="#">[連結]</a>
+            Neha, Chuang, R.Y., Nishimura, T., <strong>Lee, Z.</strong> & Gao, J.-C. Balancing of Geodetic and Seismic
+            Moment Rates and Its Implications for Probabilistic Seismic Hazard Analysis in Taiwan. (2025)
+            <em>Earth, Planets and Space. 77 (1), 125</em>. <a href="#">[連結]</a>
+          <li>
+            Chuang, R.Y., <strong>Lee, Z.</strong> , Chiang, C.-J., Lin, L.-C. J., Chen, L., Jiang, Y.-W., Chao, C.-M.,
+            Lin, G.-P. & Wang, I-T. Surface Ruptures of the 2022 Guanshan–Chihshang Earthquake Sequence, Eastern Taiwan:
+            Implications for Fault Behavior and Recurrence.
+            <em>Bulletin of the Seismological Society of America, 116 (1), 94-110. (2026)</em>. <a
+              href="#">https://doi.org/10.1785/0120250120</a>
+          </li>
+          Chuang, R.Y., Lin, G.-P., Ching, K.-E., Neha N., Tsai, P.-C., Chang, W.-L., Chiu, C.-Y., <strong>Lee,
+            Z.</strong>, Kuo, S.-W., GAO, J. C., Johnson, K. J. Geodetically constrained fault-slip rates to improve
+          seismic hazard assessment in the 2025 Taiwan Earthquake Model
+          <em>(2026)</em>. <a href="#">https://doi.org/10.2139/ssrn.5985162</a>
+          </li>
+          郭勝煒, 莊昀叡, <strong>李子昕</strong>, 邱紀瑜, 陳宏宇, 張午龍, 景國恩, 陳建良。利用大地測量資料探討2024年花蓮地震之震源特性。
+          <em>經濟部地質調查及礦業管理中心特刊 1, 93-106(2025)</em>. <a
+            href="#">https://twgeoref.gsmma.gov.tw/GipOpenWeb/imgAction?f=/2025/202515365/f1775011329378.pdf</a>
+          </li>
+          <strong>Lee, Z.</strong>Estimating the multidecadal erosional pattern of the Lichi Badland by using historical
+          aerial photos.
+          <em>Master's thesis, National Taiwan University (2022)</em>. <a
+            href="#">https://doi.org/10.6342/NTU202202941</a>(in Chinese)
+          </li>
+        </ol>
+
+        <h2>學術合作與經歷 Research work and coorperation</h2>
+        <ol class="pub-list">
+          <li>
+            Exchange research at Indiana University, Bloomington, U. S. (2025/04-2025/08)
+          </li>
+          Exchange research at Indiana University, Bloomington, U. S. (2025/04-2025/08)
+          </li>
+          Ya-Shien Lin, Brian J Yanites, <strong>Zixin Lee</strong>, Ray Y Chuang. From Fault to Flood: Quantifying the
+          Emergence and Mass Balance of a Cascading Hazard Following an Earthquake and Successive Storms in Taiwan.
+          <em>AGU Fall Meeting Abstracts, 2025</em>. <a
+            href="#">https://scixplorer.org/abs/2025AGUFMEP31F1723L/abstract?fromADS=true&ads_compat=1</a>
+          </li>
+        </ol>
+
+        <h2>學術活動參與 Conference and workshop participants</h2>
+        <ol class="pub-list">
+          <li>
+            2020 Geography Conference Organizing Committee (poster)
+          </li>
+          2020 Geography Conference Organizing Committee (poster)
+          </li>
+          2021 Annual Conference of Geological Society Located in Taipei & Chinese Taipei Geophysical Society (poster)
+          </li>
+          2022 Geography Conference Organizing Committee (oral)
+          </li>
+          2022 Taiwan Geoscience Assembly (TGA) (poster)
+          </li>
+          2023 Geography Conference Organizing Committee (oral)
+          </li>
+          2023 Annual Conference of Geological Society Located in Taipei & Chinese Taipei Geophysical Society (poster)
+          </li>
+          2023 The 6th Japan-Taiwan Workshop on Crustal Dynamics (JTWCD6) in Nara, JP (oral)
+          </li>
+          2023 Taiwan-Japan-New Zealand Seismic Hazard Assessment meeting in Napier, NZ (poster)
+          </li>
+          2024 Geography Conference Organizing Committee (oral)
+          </li>
+          2024 Annual Conference of Geological Society Located in Taipei & Chinese Taipei Geophysical Society (poster)
+          </li>
+          2024 Taiwan-Japan-New Zealand Seismic Hazard Assessment meeting in Kanazawa, JP (poster)
+          </li>
+          2026 Japan Geoscience Union meeting in Tokyo, JP (poster)
+          </li>
+        </ol>
+
+        <h2>得獎 Award</h2>
+        <ol class="pub-list">
+          <li>
+            國立台灣大學勤學獎學金 Doctoral Students Scholarship
+          </li>
+          國立台灣大學地理環境資源學系正泓拔尖紮根發展基金博士班學生獎學金 Doctoral Students Scholarship
+          </li>
+          國立臺灣大學優秀境外學位生續讀獎勵金 NTU Loyalty Award for Overseas Degree Students
+          </li>
+          阮維周學術論文獎 National International Academic Honorary Award
+          </li>
+          2023年地質地物年會學生論文海報-佳作 Honorable Mention, 2023 Annual Conference of Geological Society Located in Taipei &
+          Chinese Taipei Geophysical Society poster section
           </li>
         </ol>
       </div>
@@ -134,10 +215,11 @@
         <h2>聯絡我</h2>
         <p>歡迎來信討論合作或任何問題。</p>
         <div class="contact-links">
-          <a href="mailto:you@example.com">📧 Email</a>
-          <a href="https://github.com/你的帳號" target="_blank">💻 GitHub</a>
-          <a href="https://scholar.google.com/" target="_blank">🎓 Google Scholar</a>
-          <a href="https://www.linkedin.com/" target="_blank">🔗 LinkedIn</a>
+          <a href="d11228002@ntu.edu.tw">📪 Email</a>
+          <a href="https://github.com/leezixin1997" target="_blank">💻 GitHub</a>
+          <a href="https://scholar.google.com/citations?user=F9U5qR0AAAAJ&hl" target="_blank">🎓 Google Scholar</a>
+          <a href="https://www.linkedin.com/in/zi-xin-lee-8b9a7b160/" target="_blank">🔗 LinkedIn</a>
+          <a href="https://www.instagram.com/bunzx_photo/" target="_blank">📧 Photo_IG</a>
         </div>
       </div>
     </section>
@@ -151,4 +233,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
