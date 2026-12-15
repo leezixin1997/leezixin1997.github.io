@@ -236,7 +236,7 @@ document.addEventListener("dragstart", e => {
   }
   const test = new Image();
   test.onerror = () => console.warn("找不到首頁人像：images/avatar.jpg");
-  test.src = "images/avatar.jpg";
+  test.src = "images/avatar.JPG";
 })();
 
 /* ===== 無人機跟著滑鼠飛（整個網站） =====
