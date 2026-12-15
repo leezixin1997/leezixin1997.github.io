@@ -1,6 +1,6 @@
-/* 照片清單在 photos.js（用 gen_photos.py 自動產生），這裡讀取它 */
-const PHOTOS = (typeof photos !== "undefined" && Array.isArray(photos)) ? photos : [];
-if (!PHOTOS.length) console.warn("photos.js 裡沒有照片，請執行 python gen_photos.py");
+/* 照片清單在 photos.js（用 gen_photos.py 自動產生）。
+   index.html 沒有載入 photos.js 的話，這裡會自動補載入。 */
+let PHOTOS = [];
 
 /* 相機 icon */
 const CAMERA_ICON = `<svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
@@ -138,21 +138,38 @@ gallery.addEventListener("scroll", updateArrows, { passive: true });
 window.addEventListener("resize", updateArrows);
 gallery.addEventListener("load", updateArrows, true);   // 照片載入後寬度會變
 
-// 只用有填的分類做按鈕；一個分類都沒有就不顯示篩選列
-const usedCategories = [...new Set(PHOTOS.map(p => p.category).filter(Boolean))];
-const categories = usedCategories.length ? ["全部", ...usedCategories] : [];
-categories.forEach((c, i) => {
-  const btn = document.createElement("button");
-  btn.textContent = c;
-  if (i === 0) btn.classList.add("active");
-  btn.addEventListener("click", () => {
-    filterBox.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderGallery(c);
+function initGallery() {
+  PHOTOS = (typeof photos !== "undefined" && Array.isArray(photos)) ? photos : [];
+  if (!PHOTOS.length) console.warn("沒有讀到照片清單：請確認網站資料夾裡有 photos.js（執行 python gen_photos.py 產生）");
+
+  // 只用有填的分類做按鈕；一個分類都沒有就不顯示篩選列
+  filterBox.innerHTML = "";
+  const usedCategories = [...new Set(PHOTOS.map(p => p.category).filter(Boolean))];
+  const categories = usedCategories.length ? ["全部", ...usedCategories] : [];
+  categories.forEach((c, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = c;
+    if (i === 0) btn.classList.add("active");
+    btn.addEventListener("click", () => {
+      filterBox.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGallery(c);
+    });
+    filterBox.appendChild(btn);
   });
-  filterBox.appendChild(btn);
-});
-renderGallery("全部");
+  renderGallery("全部");
+}
+
+if (typeof photos !== "undefined") {
+  initGallery();
+} else {
+  // index.html 沒有 <script src="photos.js">：自動載入
+  const tag = document.createElement("script");
+  tag.src = "photos.js?v=" + Date.now();   // 加時間參數，避免讀到瀏覽器快取的舊清單
+  tag.onload = initGallery;
+  tag.onerror = () => { console.warn("找不到 photos.js"); initGallery(); };
+  document.head.appendChild(tag);
+}
 
 /* ===== 燈箱 ===== */
 const lb = document.getElementById("lightbox");
@@ -206,6 +223,22 @@ document.addEventListener("dragstart", e => {
   if (e.target.tagName === "IMG") e.preventDefault();
 });
 
+/* ===== 首頁背景人像：index.html 少了這個區塊時自動補上 ===== */
+(() => {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  hero.querySelectorAll("img.avatar").forEach(img => img.remove());   // 舊版的圓形大頭照
+  if (!hero.querySelector(".hero-portrait")) {
+    const div = document.createElement("div");
+    div.className = "hero-portrait";
+    div.setAttribute("aria-hidden", "true");
+    hero.prepend(div);
+  }
+  const test = new Image();
+  test.onerror = () => console.warn("找不到首頁人像：images/avatar.jpg");
+  test.src = "images/avatar.jpg";
+})();
+
 /* ===== 無人機跟著滑鼠飛（整個網站） =====
    - 跟在游標右上方，帶一點延遲並朝飛行方向傾斜
    - 滑鼠還沒動或移出視窗時：在原地盤旋
@@ -218,9 +251,9 @@ document.addEventListener("dragstart", e => {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!drone || !hasMouse || reduceMotion) return;
 
-  const FOLLOW_SPEED = 0.1;   // 跟隨速度：越大跟得越緊（0.05 ~ 0.3）
+  const FOLLOW_SPEED = 0.16;   // 跟隨速度：越大跟得越緊（0.05 ~ 0.3）
   const MAX_TILT = 16;         // 最大傾斜角度
-  const OFFSET_X = 10;         // 停在游標右邊多少 px
+  const OFFSET_X = 18;         // 停在游標右邊多少 px
   const OFFSET_Y = 8;          // 停在游標上方多少 px
 
   // 先記下無人機在首頁的位置，再把它移到 body 底下，改成固定在畫面上

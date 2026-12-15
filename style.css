@@ -139,8 +139,8 @@ footer {
   display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem; align-items: start;
 }
 .about-grid .sub-title { margin-top: 1.75rem; }
-.about-photo { margin: 0; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.about-photo { margin: 0; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); align-self: start; }
+.about-photo img { width: 100%; height: auto; display: block; }   /* 保留完整照片，不裁切 */
 
 /* ===== 時間軸（學歷、研討會） ===== */
 .timeline { list-style: none; border-left: 2px solid var(--border); margin-left: 0.4rem; }
@@ -256,7 +256,7 @@ img.protected {
 [data-theme="dark"] { --portrait-opacity: 0.40; }
 .hero-portrait {
   position: absolute; top: 0; right: 0; bottom: 0; width: 55%; z-index: 0;
-  background: url("images/avatar.JPG") center top / cover no-repeat;   /* center top：以照片上方（臉）為主 */
+  background: url("images/avatar.jpg") center top / cover no-repeat;   /* center top：以照片上方（臉）為主 */
   opacity: var(--portrait-opacity);
   /* 往左、往下淡出，和背景自然融合 */
   -webkit-mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(to top, transparent, #000 30%);
