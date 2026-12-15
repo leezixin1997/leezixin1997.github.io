@@ -277,19 +277,18 @@ document.addEventListener("dragstart", e => {
         </a>`).join("") || '<p class="gallery-empty">文章準備中，敬請期待。</p>';
     }
 
-    // blog.html：完整列表
+    // blog.html：完整列表（方塊排列）
     if (listEl) {
+      listEl.classList.add("post-grid");
       listEl.innerHTML = all.map(p => `
-        <a class="post-card" href="${url(`blog/${p.slug}.html`)}">
-          <div class="post-card-img protected-wrap">
+        <a class="preview-card" href="${url(`blog/${p.slug}.html`)}">
+          <div class="preview-img protected-wrap">
             <img src="${url(`blog/images/${p.slug}-thumb.jpg`)}" alt="${esc(p.title)}" class="protected" loading="lazy">
           </div>
-          <div class="post-card-body">
+          <div class="preview-body">
             <time>${esc(p.date)}</time>
             <h3>${esc(p.title)}</h3>
-            <p>${esc(p.excerpt || "")}</p>
-            <div class="tags">${tagsHTML(p.tags)}</div>
-            <span class="read-more">閱讀全文 →</span>
+            ${p.excerpt ? `<p class="preview-excerpt">${esc(p.excerpt)}</p>` : ""}
           </div>
         </a>`).join("") || '<p class="gallery-empty">文章準備中，敬請期待。</p>';
     }

@@ -339,6 +339,102 @@ img.protected {
   .sat-track { left: 60%; }
 }
 
+/* ===== 學術BLOG ===== */
+.nav-links a.active { color: var(--accent); font-weight: 600; }
+.page-header { padding: 4rem 0 0; }
+.page-header h1 { font-size: 2.2rem; }
+.page-header h1::after {
+  content: ""; display: block; width: 48px; height: 3px;
+  background: var(--accent); margin-top: 0.5rem; border-radius: 2px;
+}
+.page-header .section-intro { margin-top: 1rem; }
+.blog-list-section { padding-top: 2rem; }
+
+/* 首頁「學術BLOG」預覽 */
+#photography { background: var(--bg-alt); }   /* 區塊底色交錯：研究(灰)→BLOG(白)→攝影(灰)→聯絡(白) */
+#contact { background: var(--bg); }
+#photography .gallery-item { background: var(--bg); }
+.blog-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.preview-card {
+  display: flex; flex-direction: column; background: var(--card); color: var(--text);
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.preview-card:hover { text-decoration: none; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.preview-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-alt); }
+.preview-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+.preview-card:hover .preview-img img { transform: scale(1.05); }
+.preview-body { padding: 1rem 1.15rem 1.25rem; }
+.preview-body time { color: var(--muted); font-size: 0.85rem; }
+.preview-body h3 {
+  font-size: 1.05rem; line-height: 1.55; margin-top: 0.2rem;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;   /* 最多兩行 */
+}
+.blog-preview-more { text-align: center; margin-top: 2rem; }
+/* blog.html 文章列表：一格一格的方塊 */
+.post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.preview-excerpt {
+  color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-top: 0.5rem;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;   /* 最多三行 */
+}
+
+/* 文章列表卡片：左圖右文 */
+.post-list { display: grid; gap: 1.5rem; }
+.post-card {
+  display: grid; grid-template-columns: 300px 1fr; gap: 1.75rem;
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  overflow: hidden; box-shadow: var(--shadow); color: var(--text);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.post-card:hover { text-decoration: none; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.post-card-img { background: var(--bg-alt); min-height: 230px; position: relative; overflow: hidden; }
+/* 圖片填滿卡片左側並裁切，卡片高度由文字決定 */
+.post-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+.post-card:hover .post-card-img img { transform: scale(1.04); }
+.post-card-body { padding: 1.5rem 1.5rem 1.5rem 0; display: flex; flex-direction: column; }
+.post-card-body time { color: var(--muted); font-size: 0.9rem; }
+.post-card-body h3 { font-size: 1.3rem; margin: 0.25rem 0 0.6rem; line-height: 1.5; }
+.post-card-body p { color: var(--muted); }
+.post-card-body .tags { margin: 0.9rem 0 0.6rem; }
+.read-more { color: var(--accent); font-weight: 600; margin-top: auto; }
+
+/* 文章內頁 */
+.post { padding: 3rem 0 4rem; }
+.post-container { max-width: 820px; }
+.back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--muted); }
+.post-header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+.post-header h1 { font-size: 2rem; line-height: 1.4; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; color: var(--muted); margin-top: 0.75rem; font-size: 0.95rem; }
+.post-header .tags { margin-top: 0.75rem; }
+.post-source { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; }
+.post-content { font-size: 1.05rem; line-height: 1.95; }
+.post-content p { margin-bottom: 1.25rem; }
+.post-content h2 {
+  font-size: 1.3rem; margin: 2.25rem 0 1rem; padding-left: 0.75rem; border-left: 4px solid var(--accent);
+}
+.post-content h2::after { display: none; }
+.post-content ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+.post-content li { margin-bottom: 0.6rem; }
+.post-figure { margin: 2rem 0; }
+.post-figure img {
+  width: 100%; display: block; border-radius: 10px; border: 1px solid var(--border);
+  cursor: zoom-in; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none;
+}
+.post-figure figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; line-height: 1.7; }
+.zoom-hint { opacity: 0.75; }
+.post-hashtags { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.post-pager {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+}
+.post-pager a {
+  display: flex; flex-direction: column; padding: 1rem 1.25rem; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--card); color: var(--text); line-height: 1.5;
+}
+.post-pager a:hover { text-decoration: none; border-color: var(--accent); }
+.post-pager small { color: var(--accent); margin-bottom: 0.25rem; }
+.post-pager .next { text-align: right; }
+
 /* ===== 手機版 ===== */
 @media (max-width: 720px) {
   .menu-toggle { display: block; }
@@ -352,6 +448,19 @@ img.protected {
   .hero-buttons { justify-content: center; }
   .hero h1 { font-size: 1.9rem; }
   .about-grid { grid-template-columns: 1fr; }
+  /* BLOG 方塊：手機兩欄、只留縮圖、日期和標題 */
+  .blog-preview-grid, .post-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .preview-body { padding: 0.65rem 0.75rem 0.8rem; }
+  .preview-body time { font-size: 0.75rem; }
+  .preview-body h3 { font-size: 0.9rem; line-height: 1.5; -webkit-line-clamp: 3; }
+  .preview-excerpt { display: none; }
+  .post-card { grid-template-columns: 1fr; gap: 0; }
+  .post-card-img { min-height: 0; aspect-ratio: 16 / 9; }
+  .post-card-body { padding: 1.25rem; }
+  .post-header h1 { font-size: 1.6rem; }
+  .post-content { font-size: 1rem; }
+  .post-pager { grid-template-columns: 1fr; }
+  .post-pager .next { text-align: left; }
   .about-photo { max-width: 320px; margin: 0 auto; order: -1; }
   .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
   .timeline.compact li { grid-template-columns: 1fr; }
