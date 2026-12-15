@@ -202,3 +202,55 @@ document.addEventListener("contextmenu", e => {
 document.addEventListener("dragstart", e => {
   if (e.target.tagName === "IMG") e.preventDefault();
 });
+
+/* ===== 無人機跟著滑鼠飛 =====
+   - 滑鼠在首頁大標範圍內：飛到游標右上方，帶一點延遲並朝飛行方向傾斜
+   - 滑鼠離開：飛回原位繼續巡航
+   - 手機／平板（沒有滑鼠）或開啟「減少動態效果」時：維持原本的自動巡航 */
+(() => {
+  const hero = document.querySelector(".hero");
+  const drone = document.querySelector(".drone-track");
+  const hasMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!hero || !drone || !hasMouse || reduceMotion) return;
+
+  const FOLLOW_SPEED = 0.06;   // 跟隨速度：越大跟得越緊（0.02 ~ 0.2）
+  const MAX_TILT = 14;         // 最大傾斜角度
+
+  drone.classList.add("js-driven");
+  let mouse = null, x = null, y = null, tilt = 0;
+
+  hero.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const r = hero.getBoundingClientRect();
+    mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+  });
+  hero.addEventListener("pointerleave", () => { mouse = null; });
+
+  function frame(t) {
+    const W = hero.clientWidth, H = hero.clientHeight;
+    const w = drone.offsetWidth, h = drone.offsetHeight;
+    let tx, ty;
+    if (mouse) {                       // 停在游標右上方，不擋住游標
+      tx = mouse.x + 20;
+      ty = mouse.y - h - 10;
+    } else {                           // 回到原位，左右緩慢巡航
+      tx = W * 0.64 - w + Math.sin(t / 2500) * 70;
+      ty = H * 0.14;
+    }
+    tx = Math.max(0, Math.min(W - w, tx));
+    ty = Math.max(0, Math.min(H - h, ty));
+    if (x === null) { x = tx; y = ty; }
+
+    const prevX = x;
+    x += (tx - x) * FOLLOW_SPEED;
+    y += (ty - y) * FOLLOW_SPEED;
+    const targetTilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, (x - prevX) * 1.5));
+    tilt += (targetTilt - tilt) * 0.1;
+
+    drone.style.transform = `translate(${x}px, ${y}px) rotate(${tilt}deg)`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+

@@ -285,7 +285,7 @@ img.protected {
 /* --- 衛星 --- */
 .sat-track {
   position: absolute; top: 14px; left: -180px;
-  animation: sat-fly 60s linear infinite;          /* 飛過一次的時間，數字越大越慢 */
+  animation: sat-fly 30s linear infinite;          /* 飛過一次的時間，數字越大越慢 */
 }
 .sat-body { animation: sat-sway 9s ease-in-out infinite; display: flex; flex-direction: column; align-items: center; }
 .sat-panel rect { fill: var(--decor-panel); stroke: var(--decor-line); stroke-width: 1.5; }
@@ -321,6 +321,8 @@ img.protected {
   animation: drone-patrol 16s ease-in-out infinite;
 }
 .drone-body { animation: drone-hover 2.6s ease-in-out infinite; }
+/* 有滑鼠的電腦：改由 script.js 控制位置（跟著游標飛） */
+.drone-track.js-driven { animation: none; left: 0; top: 0; right: auto; will-change: transform; }
 .drone-arm { stroke: var(--decor-line); stroke-width: 4; stroke-linecap: round; fill: none; }
 .drone-arm.thin { stroke-width: 2.5; }
 .drone-shell { fill: var(--decor-fill); stroke: var(--decor-line); stroke-width: 2; }
