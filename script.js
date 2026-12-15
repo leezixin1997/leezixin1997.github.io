@@ -41,22 +41,39 @@ const gallery = document.getElementById("gallery");
 const filterBox = document.getElementById("gallery-filters");
 let visible = [];   // 目前篩選後顯示的照片（燈箱左右切換用）
 
-/* 拖拉式 Gallery：照片排成一列，用滑鼠拖曳、觸控滑動或左右按鈕瀏覽 */
+/* 瀑布流 Gallery
+   - 預覽用縮圖（images/photography/thumbs/，gen_photos.py 產生），點開放大才載入完整照片
+   - 依 photos.js 裡的 ratio（高/寬）先排好位置，照片載入後淡入，不用等全部載完
+   - 照片「由左往右」依序放進目前最短的那一欄 */
 let currentCategory = "全部";
-let dragged = false;          // 剛剛是不是在拖曳（拖曳結束時不要打開燈箱）
+let currentCols = 0;
+
+const thumbOf = p => p.src.replace("images/photography/", "images/photography/thumbs/");
+
+function columnCount() {
+  const w = gallery.clientWidth;
+  return w >= 820 ? 3 : w >= 520 ? 2 : 1;   // 想要 4 欄可以加一個條件
+}
 
 function makeItem(p, i) {
   const item = document.createElement("figure");
   item.className = "gallery-item protected-wrap";
+  if (p.ratio) item.style.aspectRatio = `1 / ${p.ratio}`;   // 先留好位置，載入時版面不跳動
   const cap = captionHTML(p);   // 有地點或設備才顯示說明列
-  item.innerHTML = `<img src="${p.src}" alt="${p.place || "攝影作品"}" class="protected">` +
+  item.innerHTML = `<img src="${thumbOf(p)}" alt="${p.place || "攝影作品"}" class="protected" loading="lazy" decoding="async">` +
     (cap ? `<figcaption>${cap}</figcaption>` : "");
-  item.querySelector("img").onerror = () => {   // 找不到照片就自動隱藏，並在主控台提示
-    console.warn("找不到照片：", p.src);
-    item.remove();
-    if (!gallery.querySelector(".gallery-item")) showEmpty();
+  const img = item.querySelector("img");
+  img.onload = () => img.classList.add("loaded");
+  img.onerror = () => {
+    if (img.src.includes("/thumbs/")) {        // 沒有縮圖就改用原圖
+      img.src = p.src;
+    } else {                                    // 原圖也找不到就隱藏
+      console.warn("找不到照片：", p.src);
+      item.remove();
+      if (!gallery.querySelector(".gallery-item")) showEmpty();
+    }
   };
-  item.addEventListener("click", () => { if (!dragged) openLightbox(i); });
+  item.addEventListener("click", () => openLightbox(i));
   return item;
 }
 
@@ -64,79 +81,36 @@ function showEmpty() {
   gallery.innerHTML = '<p class="gallery-empty">照片準備中，敬請期待。</p>';
 }
 
+function layoutGallery() {
+  currentCols = columnCount();
+  gallery.innerHTML = "";
+  if (!visible.length) { showEmpty(); return; }
+  const cols = Array.from({ length: currentCols }, () => {
+    const el = document.createElement("div");
+    el.className = "gallery-col";
+    gallery.appendChild(el);
+    return { el, h: 0 };
+  });
+  visible.forEach((p, i) => {
+    const shortest = cols.reduce((a, b) => (b.h < a.h ? b : a));
+    shortest.el.appendChild(makeItem(p, i));
+    shortest.h += p.ratio || 1;
+  });
+}
+
 function renderGallery(category) {
   currentCategory = category;
   visible = category === "全部" ? PHOTOS : PHOTOS.filter(p => p.category === category);
-  gallery.innerHTML = "";
-  visible.forEach((p, i) => gallery.appendChild(makeItem(p, i)));
-  if (!visible.length) showEmpty();
-  gallery.scrollLeft = 0;
-  updateArrows();
+  layoutGallery();
 }
 
-/* --- 滑鼠拖曳（含放開後的慣性滑動）；手機用原生的手指滑動 --- */
-let isDown = false, startX = 0, startScroll = 0, lastX = 0, lastT = 0, velocity = 0, momentumId = null;
-
-gallery.addEventListener("pointerdown", e => {
-  if (e.pointerType !== "mouse" || e.button !== 0) return;
-  isDown = true; dragged = false;
-  startX = lastX = e.clientX; startScroll = gallery.scrollLeft;
-  lastT = performance.now(); velocity = 0;
-  cancelAnimationFrame(momentumId);
+// 視窗寬度改變、欄數跟著變時重新排列
+window.addEventListener("resize", () => {
+  if (columnCount() !== currentCols) layoutGallery();
 });
-window.addEventListener("pointermove", e => {
-  if (!isDown) return;
-  const dx = e.clientX - startX;
-  if (Math.abs(dx) > 5 && !dragged) { dragged = true; gallery.classList.add("dragging"); }
-  if (!dragged) return;
-  gallery.scrollLeft = startScroll - dx;
-  const now = performance.now();
-  velocity = (e.clientX - lastX) / Math.max(1, now - lastT);   // px / ms
-  lastX = e.clientX; lastT = now;
-});
-window.addEventListener("pointerup", () => {
-  if (!isDown) return;
-  isDown = false;
-  gallery.classList.remove("dragging");
-  if (dragged) {
-    let v = velocity * 16;   // 換成每一格畫面要移動的距離
-    const step = () => {
-      if (Math.abs(v) < 0.5) return;
-      gallery.scrollLeft -= v;
-      v *= 0.94;             // 摩擦力：越小停得越快
-      momentumId = requestAnimationFrame(step);
-    };
-    step();
-    setTimeout(() => { dragged = false; }, 0);   // 讓這次的 click 先被忽略
-  }
-});
-// 不要讓瀏覽器把拖曳當成選取文字或拖曳圖片
-gallery.addEventListener("dragstart", e => e.preventDefault());
 
-/* --- 滑鼠滾輪上下滾動時，改成左右移動 --- */
-gallery.addEventListener("wheel", e => {
-  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;   // 觸控板本來就在左右滑，不處理
-  const max = gallery.scrollWidth - gallery.clientWidth;
-  const atStart = gallery.scrollLeft <= 0 && e.deltaY < 0;
-  const atEnd = gallery.scrollLeft >= max - 1 && e.deltaY > 0;
-  if (atStart || atEnd) return;   // 到頭或到尾時讓頁面正常往下捲
-  e.preventDefault();
-  gallery.scrollLeft += e.deltaY;
-}, { passive: false });
-
-/* --- 左右按鈕 --- */
-const prevBtn = document.getElementById("gallery-prev");
-const nextBtn = document.getElementById("gallery-next");
-function updateArrows() {
-  const max = gallery.scrollWidth - gallery.clientWidth;
-  prevBtn.disabled = gallery.scrollLeft <= 2;
-  nextBtn.disabled = gallery.scrollLeft >= max - 2;
-}
-prevBtn.addEventListener("click", () => gallery.scrollBy({ left: -gallery.clientWidth * 0.8, behavior: "smooth" }));
-nextBtn.addEventListener("click", () => gallery.scrollBy({ left: gallery.clientWidth * 0.8, behavior: "smooth" }));
-gallery.addEventListener("scroll", updateArrows, { passive: true });
-window.addEventListener("resize", updateArrows);
-gallery.addEventListener("load", updateArrows, true);   // 照片載入後寬度會變
+// 舊版 index.html 留下的拖拉按鈕和提示文字，瀑布流用不到，移除
+document.querySelectorAll(".gallery-nav, .gallery-hint").forEach(el => el.remove());
 
 function initGallery() {
   PHOTOS = (typeof photos !== "undefined" && Array.isArray(photos)) ? photos : [];
@@ -181,6 +155,11 @@ function showPhoto(i) {
   current = (i + visible.length) % visible.length;
   const p = visible[current];
   lbImg.src = p.src;
+  // 預先載入前後兩張，切換時比較快
+  [current - 1, current + 1].forEach(j => {
+    const q = visible[(j + visible.length) % visible.length];
+    if (q) new Image().src = q.src;
+  });
   lbImg.alt = p.place || "攝影作品";
   lbCap.innerHTML = captionHTML(p);
 }
@@ -235,7 +214,7 @@ document.addEventListener("dragstart", e => {
     hero.prepend(div);
   }
   const test = new Image();
-  test.onerror = () => console.warn("找不到首頁人像：images/avatar.jpg");
+  test.onerror = () => console.warn("找不到首頁人像：images/avatar.JPG");
   test.src = "images/avatar.JPG";
 })();
 
