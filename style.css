@@ -441,6 +441,48 @@ img.protected {
 .post-pager small { color: var(--accent); margin-bottom: 0.25rem; }
 .post-pager .next { text-align: right; }
 
+/* ===== 進場動畫 ===== */
+/* 註冊顏色變數，讓過場時的線條顏色可以平滑轉換 */
+@property --decor-line { syntax: "<color>"; inherits: true; initial-value: #334155; }
+@property --decor-fill { syntax: "<color>"; inherits: true; initial-value: #f8fafc; }
+@property --decor-panel { syntax: "<color>"; inherits: true; initial-value: #1d4ed8; }
+html.intro-pending, html.intro-pending body { background: #000; }
+html.intro-pending body > * { visibility: hidden; }            /* 動畫準備好之前先藏起網頁，避免閃一下 */
+body.intro-running { overflow: hidden; }
+body.intro-running .sat-track,
+body.intro-running .drone-track { opacity: 0 !important; }   /* 過場期間先藏起真的衛星、無人機 */
+.intro {
+  position: fixed; inset: 0; z-index: 2000; background: #000; cursor: pointer; overflow: hidden;
+  /* 黑色背景上的配色 */
+  --decor-line: #cbd5e1; --decor-fill: #1e293b; --decor-panel: #3b82f6;
+  transition: --decor-line 0.9s, --decor-fill 0.9s, --decor-panel 0.9s;
+}
+.intro.flying { --decor-line: inherit; --decor-fill: inherit; --decor-panel: inherit; }
+.intro * { transform-box: fill-box; }
+.intro svg { display: block; overflow: visible; }
+.intro-globe {
+  position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px;
+  transform-box: border-box; transform-origin: center;
+}
+.ig-atmo { fill: none; stroke: #60a5fa; stroke-opacity: 0.3; stroke-width: 7; }
+.ig-land path { fill: #34d399; opacity: 0.9; }
+.ig-land { animation: globe-spin 2.4s linear infinite; transform-box: view-box; }
+@keyframes globe-spin { from { transform: translateX(0); } to { transform: translateX(-240px); } }
+.intro-item { position: absolute; opacity: 0; transform-box: border-box; }
+.intro-drone .drone-body { animation: drone-hover 2.6s ease-in-out infinite; }
+.rtk-line { stroke: var(--decor-line); stroke-width: 3; stroke-linecap: round; fill: none; }
+.rtk-line.thin { stroke-width: 2; }
+.rtk-dome { fill: #f8fafc; stroke: var(--decor-line); stroke-width: 1.5; }
+.rtk-base { fill: #facc15; stroke: var(--decor-line); stroke-width: 1.5; }
+.rtk-led { fill: #22c55e; animation: blink 1.2s ease-in-out infinite; }
+.rtk-pulse { fill: none; stroke: #60a5fa; stroke-width: 1.5; transform-origin: center; animation: rtk-pulse 1.6s ease-out infinite; }
+.rtk-pulse.p2 { animation-delay: 0.8s; }
+@keyframes rtk-pulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.6); opacity: 0; } }
+.intro-skip {
+  position: absolute; bottom: 1.5rem; left: 0; right: 0; text-align: center;
+  color: rgba(255, 255, 255, 0.45); font-size: 0.8rem; letter-spacing: 0.1em;
+}
+
 /* ===== 手機版 ===== */
 @media (max-width: 720px) {
   .menu-toggle { display: block; }

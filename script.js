@@ -412,6 +412,12 @@ document.addEventListener("dragstart", e => {
   }, { passive: true });
 
   function frame() {
+    // 進場動畫期間先停在原位，讓過場的無人機能準確降落在這裡
+    if (document.body.classList.contains("intro-running")) {
+      drone.style.transform = `translate(${x}px, ${y}px)`;
+      requestAnimationFrame(frame);
+      return;
+    }
     const w = drone.offsetWidth, h = drone.offsetHeight;
     drone.classList.toggle("hidden", !!lightbox && lightbox.classList.contains("open"));
 
@@ -434,3 +440,155 @@ document.addEventListener("dragstart", e => {
   }
   requestAnimationFrame(frame);
 })();
+
+/* ===== 進場動畫（首頁）=====
+   黑色背景 → 旋轉的地球 → 周圍出現衛星、無人機、RTK GNSS
+   → 地球往下沉、背景淡出，衛星飛到首頁原本的位置，無人機變成跟著游標的無人機
+   - 每個瀏覽器分頁只播一次（sessionStorage）；點一下或按任意鍵可跳過
+   - 開啟「減少動態效果」或網址有 #段落 時不播放 */
+(() => {
+  const html = document.documentElement;
+  const hero = document.querySelector(".hero");
+  const realSatTrack = document.querySelector(".sat-track");
+  const realSat = realSatTrack && realSatTrack.querySelector(".satellite");
+  const realDrone = document.querySelector(".drone-track");
+  const done = () => { html.classList.remove("intro-pending"); };
+  let seen = false;
+  try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) {}
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!hero || !realSat || !realDrone || seen || reduce || location.hash || scrollY > 10) { done(); return; }
+  try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+
+  const SPIN = 1000, APPEAR = 900, FLY = 950;   // 各階段時間（毫秒）
+
+  // ---- 建立過場畫面 ----
+  const overlay = document.createElement("div");
+  overlay.className = "intro";
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.innerHTML = `
+    <svg class="intro-globe" viewBox="-72 -72 144 144">
+      <defs>
+        <radialGradient id="ig-ocean" cx="35%" cy="32%" r="80%"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient>
+        <radialGradient id="ig-shade" cx="32%" cy="30%" r="85%"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+        <clipPath id="ig-clip"><circle r="60"/></clipPath>
+      </defs>
+      <circle r="66" class="ig-atmo"/>
+      <circle r="60" fill="url(#ig-ocean)"/>
+      <g clip-path="url(#ig-clip)">
+        <g class="ig-land">
+          ${[0, 240].map(dx => `<g transform="translate(${dx} 0)">
+            <path d="M-46 -32q16-13 32-4q9 10-2 21q-6 15-19 11q-15-7-11-28z"/>
+            <path d="M6 4q18-6 27 6q4 17-8 29q-13 6-17-10q-6-13-2-25z"/>
+            <path d="M58 -42q31-8 52 6q12 15-6 23q-21 4-31-6q-19-4-15-23z"/>
+            <path d="M96 12q15-4 19 8q2 13-10 15q-13-4-9-23z"/>
+            <path d="M140 -22q19-2 23 12q-2 19-19 21q-15-10-4-33z"/>
+            <path d="M-30 44q30-6 60 0q-10 14-30 16q-20-2-30-16z"/>
+          </g>`).join("")}
+        </g>
+      </g>
+      <circle r="60" fill="url(#ig-shade)"/>
+    </svg>
+    <div class="intro-item intro-sat"></div>
+    <div class="intro-item intro-drone"></div>
+    <div class="intro-item intro-rtk">
+      <svg viewBox="0 0 80 124" width="58">
+        <circle class="rtk-pulse" cx="40" cy="24" r="14"/>
+        <circle class="rtk-pulse p2" cx="40" cy="24" r="14"/>
+        <path class="rtk-line" d="M40 72L14 118M40 72L66 118M40 72V118M8 120h64"/>
+        <path class="rtk-line" d="M40 72V36"/>
+        <path class="rtk-dome" d="M19 32q21-20 42 0z"/>
+        <rect class="rtk-base" x="17" y="31" width="46" height="7" rx="3"/>
+        <path class="rtk-line thin" d="M57 31l7-20"/>
+        <circle class="rtk-led" cx="30" cy="34.5" r="1.8"/>
+      </svg>
+    </div>
+    <span class="intro-skip">${LANG === "en" ? "Click to skip" : "點一下略過"}</span>`;
+  // 衛星、無人機直接複製網頁上的，飛到定位後才能無縫接上
+  overlay.querySelector(".intro-sat").appendChild(realSat.cloneNode(true));
+  overlay.querySelector(".intro-drone").appendChild(realDrone.querySelector(".drone-body").cloneNode(true));
+  document.body.appendChild(overlay);
+  document.body.classList.add("intro-running");      // 隱藏真的衛星、無人機，並鎖住捲動
+  done();
+
+  // 讓首頁衛星停在畫面左側約 12% 的位置，等一下飛過去（手機、電腦都看得到）
+  const satAnims = document.getAnimations().filter(a => a.animationName === "sat-fly");
+  const progress = Math.min(0.6, (innerWidth * 0.12 + 180) / (innerWidth + 220));
+  satAnims.forEach(a => {
+    const dur = a.effect.getTiming().duration || 30000;
+    a.currentTime = dur * progress;
+    a.pause();
+  });
+  // 手機上的無人機在首頁巡航：過場期間先暫停，讓降落位置固定
+  const patrolAnims = document.getAnimations().filter(a => a.animationName === "drone-patrol");
+  patrolAnims.forEach(a => a.pause());
+
+  const sat = overlay.querySelector(".intro-sat");
+  const drone = overlay.querySelector(".intro-drone");
+  const rtk = overlay.querySelector(".intro-rtk");
+  const globe = overlay.querySelector(".intro-globe");
+
+  // 依照首頁上真的衛星、無人機大小設定
+  const satRect0 = realSat.getBoundingClientRect();
+  sat.querySelector("svg").style.width = satRect0.width + "px";
+  const droneW = realDrone.getBoundingClientRect().width || 130;
+  drone.querySelector("svg").style.width = droneW + "px";
+
+  // 擺在地球周圍
+  const cx = innerWidth / 2, cy = innerHeight / 2;
+  const R = Math.min(innerWidth, innerHeight) < 600 ? 105 : 140;
+  const place = (el, x, y) => { el.style.left = x - el.offsetWidth / 2 + "px"; el.style.top = y - el.offsetHeight / 2 + "px"; };
+  place(sat, cx + R * 0.95, cy - R * 0.75);
+  place(drone, cx - R * 1.05, cy - R * 0.55);
+  place(rtk, cx + R * 0.8, cy + R * 0.6);
+
+  const anims = [];
+  const run = (el, kf, opt) => { const a = el.animate(kf, { fill: "both", ...opt }); anims.push(a); return a; };
+
+  // 1) 地球出現並旋轉
+  run(globe, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1)" }], { duration: 450, easing: "ease-out" });
+  // 2) 衛星、無人機、RTK 依序出現
+  [sat, drone, rtk].forEach((el, i) =>
+    run(el, [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1)" }],
+      { duration: 450, delay: SPIN + i * 150, easing: "cubic-bezier(.2,1.4,.4,1)" }));
+
+  // 3) 地球下沉、背景淡出，衛星和無人機飛到首頁上的位置
+  const flyStart = SPIN + APPEAR;
+  const flyTo = (el, target) => {
+    const r = el.getBoundingClientRect();
+    const dx = target.left + target.width / 2 - (r.left + r.width / 2);
+    const dy = target.top + target.height / 2 - (r.top + r.height / 2);
+    return run(el, [{ transform: "translate(0,0) scale(1)" },
+                    { transform: `translate(${dx * 0.55}px, ${dy * 0.45 - 40}px) scale(1)`, offset: 0.55 },
+                    { transform: `translate(${dx}px, ${dy}px) scale(1)` }],
+      { duration: FLY, easing: "ease-in-out", composite: "replace" });
+  };
+  const timers = [];
+  timers.push(setTimeout(() => {
+    overlay.classList.add("flying");   // 線條顏色漸漸換回網頁上的配色
+    run(globe, [{ transform: "translateY(0) scale(1)", opacity: 1 }, { transform: "translateY(60vh) scale(.7)", opacity: 0 }],
+      { duration: FLY, easing: "ease-in" });
+    run(rtk, [{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(55vh)", opacity: 0 }],
+      { duration: FLY, easing: "ease-in" });
+    run(overlay, [{ backgroundColor: "rgba(0,0,0,1)" }, { backgroundColor: "rgba(0,0,0,0)" }], { duration: FLY, easing: "ease-in-out" });
+    flyTo(sat, realSat.getBoundingClientRect());
+    flyTo(drone, realDrone.getBoundingClientRect());
+  }, flyStart));
+  timers.push(setTimeout(finish, flyStart + FLY));
+
+  // 4) 交棒：真的衛星、無人機出現，過場畫面移除
+  let finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    timers.forEach(clearTimeout);
+    document.body.classList.remove("intro-running");
+    satAnims.forEach(a => a.play());
+    patrolAnims.forEach(a => a.play());
+    overlay.style.transition = "opacity .3s";
+    overlay.style.opacity = "0";
+    setTimeout(() => { anims.forEach(a => a.cancel()); overlay.remove(); }, 320);
+  }
+  overlay.addEventListener("click", finish);
+  addEventListener("keydown", finish, { once: true });
+})();
+
