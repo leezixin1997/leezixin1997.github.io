@@ -203,54 +203,55 @@ document.addEventListener("dragstart", e => {
   if (e.target.tagName === "IMG") e.preventDefault();
 });
 
-/* ===== 無人機跟著滑鼠飛 =====
-   - 滑鼠在首頁大標範圍內：飛到游標右上方，帶一點延遲並朝飛行方向傾斜
-   - 滑鼠離開：飛回原位繼續巡航
-   - 手機／平板（沒有滑鼠）或開啟「減少動態效果」時：維持原本的自動巡航 */
+/* ===== 無人機跟著滑鼠飛（整個網站） =====
+   - 跟在游標右上方，帶一點延遲並朝飛行方向傾斜
+   - 滑鼠還沒動或移出視窗時：在原地盤旋
+   - 放大照片（燈箱）時隱藏
+   - 手機／平板（沒有滑鼠）或開啟「減少動態效果」時：維持首頁的自動巡航 */
 (() => {
-  const hero = document.querySelector(".hero");
   const drone = document.querySelector(".drone-track");
+  const lightbox = document.getElementById("lightbox");
   const hasMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!hero || !drone || !hasMouse || reduceMotion) return;
+  if (!drone || !hasMouse || reduceMotion) return;
 
-  const FOLLOW_SPEED = 0.06;   // 跟隨速度：越大跟得越緊（0.02 ~ 0.2）
-  const MAX_TILT = 14;         // 最大傾斜角度
+  const FOLLOW_SPEED = 0.16;   // 跟隨速度：越大跟得越緊（0.05 ~ 0.3）
+  const MAX_TILT = 16;         // 最大傾斜角度
+  const OFFSET_X = 18;         // 停在游標右邊多少 px
+  const OFFSET_Y = 8;          // 停在游標上方多少 px
 
+  // 先記下無人機在首頁的位置，再把它移到 body 底下，改成固定在畫面上
+  const start = drone.getBoundingClientRect();
+  document.body.appendChild(drone);
   drone.classList.add("js-driven");
-  let mouse = null, x = null, y = null, tilt = 0;
 
-  hero.addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
-    const r = hero.getBoundingClientRect();
-    mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
-  });
-  hero.addEventListener("pointerleave", () => { mouse = null; });
+  let mouse = null;
+  let x = start.left, y = start.top, tilt = 0;
 
-  function frame(t) {
-    const W = hero.clientWidth, H = hero.clientHeight;
+  window.addEventListener("pointermove", e => {
+    if (e.pointerType === "mouse") mouse = { x: e.clientX, y: e.clientY };
+  }, { passive: true });
+
+  function frame() {
     const w = drone.offsetWidth, h = drone.offsetHeight;
-    let tx, ty;
-    if (mouse) {                       // 停在游標右上方，不擋住游標
-      tx = mouse.x + 20;
-      ty = mouse.y - h - 10;
-    } else {                           // 回到原位，左右緩慢巡航
-      tx = W * 0.64 - w + Math.sin(t / 2500) * 70;
-      ty = H * 0.14;
+    drone.classList.toggle("hidden", lightbox.classList.contains("open"));
+
+    let tx = x, ty = y;                       // 沒有滑鼠位置就停在原地
+    if (mouse) {
+      tx = mouse.x + OFFSET_X;
+      ty = mouse.y - h - OFFSET_Y;
     }
-    tx = Math.max(0, Math.min(W - w, tx));
-    ty = Math.max(0, Math.min(H - h, ty));
-    if (x === null) { x = tx; y = ty; }
+    tx = Math.max(0, Math.min(innerWidth - w, tx));
+    ty = Math.max(0, Math.min(innerHeight - h, ty));
 
     const prevX = x;
     x += (tx - x) * FOLLOW_SPEED;
     y += (ty - y) * FOLLOW_SPEED;
-    const targetTilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, (x - prevX) * 1.5));
-    tilt += (targetTilt - tilt) * 0.1;
+    const targetTilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, (x - prevX) * 0.9));
+    tilt += (targetTilt - tilt) * 0.15;
 
     drone.style.transform = `translate(${x}px, ${y}px) rotate(${tilt}deg)`;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
-

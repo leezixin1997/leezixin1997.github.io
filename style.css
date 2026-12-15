@@ -279,8 +279,8 @@ img.protected {
   --decor-panel: #3b82f6;
 }
 .hero-decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.hero-decor svg { display: block; overflow: visible; }
-.hero-decor * { transform-box: fill-box; }
+.hero-decor svg, .drone-track svg { display: block; overflow: visible; }
+.hero-decor *, .drone-track * { transform-box: fill-box; }
 
 /* --- 衛星 --- */
 .sat-track {
@@ -322,7 +322,12 @@ img.protected {
 }
 .drone-body { animation: drone-hover 2.6s ease-in-out infinite; }
 /* 有滑鼠的電腦：改由 script.js 控制位置（跟著游標飛） */
-.drone-track.js-driven { animation: none; left: 0; top: 0; right: auto; will-change: transform; }
+.drone-track.js-driven {
+  position: fixed; left: 0; top: 0; right: auto; z-index: 900;   /* 整個網站都跟著飛 */
+  animation: none; pointer-events: none; will-change: transform;
+  transition: opacity 0.3s;
+}
+.drone-track.js-driven.hidden { opacity: 0; }   /* 放大照片時隱藏 */
 .drone-arm { stroke: var(--decor-line); stroke-width: 4; stroke-linecap: round; fill: none; }
 .drone-arm.thin { stroke-width: 2.5; }
 .drone-shell { fill: var(--decor-fill); stroke: var(--decor-line); stroke-width: 2; }
