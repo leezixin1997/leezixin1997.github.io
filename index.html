@@ -21,6 +21,7 @@
           <li><a href="#about">關於我</a></li>
           <li><a href="#research">學術研究</a></li>
           <li><a href="#photography">攝影</a></li>
+          <li><a href="blog.html">學術BLOG</a></li>
           <li><a href="#contact">聯絡</a></li>
           <li><button id="theme-toggle" aria-label="切換深色模式">🌙</button></li>
         </ul>
@@ -120,7 +121,7 @@
           </div>
 
           <figure class="about-photo protected-wrap">
-            <img src="images/about.jpg" alt="李子昕的照片" class="protected"
+            <img src="images/about.JPG" alt="李子昕的照片" class="protected"
               onerror="console.warn('找不到「關於我」照片，瀏覽器嘗試讀取的路徑是：', this.src); this.parentElement.style.display='none'">
           </figure>
         </div>
@@ -199,7 +200,7 @@
         <ol class="pub-list">
           <li>Exchange research at Indiana University, Bloomington, U.S. (2025/04–2025/08)</li>
           <!-- 原本這一行和上一行重複，請改成正確的經歷或刪除 -->
-          <li>Exchange research at DPRI, Kyoto University, J.P. (2026/04–2026/08)</li>
+          <li>Exchange research at Indiana University, Bloomington, U.S. (2025/04–2025/08)</li>
           <li>
             Ya-Shien Lin, Brian J. Yanites, <strong>Zixin Lee</strong>, Ray Y. Chuang. From Fault to Flood: Quantifying
             the Emergence and Mass Balance of a Cascading Hazard Following an Earthquake and Successive Storms in
@@ -240,15 +241,24 @@
 
         <h3 class="sub-title">獲獎 Awards</h3>
         <ul class="award-list">
-          <li>國科會核配 博士生獎學金(2025/09-至今)<br><small>NSTC Doctoral Students Scholarship</small></li>
-          <li>國立台灣大學勤學獎學金(2022/09-2025/08)<br><small>Doctoral Students Scholarship, NTU</small></li>
-          <li>國立台灣大學地理環境資源學系正泓拔尖紮根發展基金博士班學生獎學金(2022)<br><small>Doctoral Students Scholarship, Dept. of Geography,
-              NTU</small></li>
-          <li>國立臺灣大學優秀境外學位生續讀獎勵金(2022-2023)<br><small>NTU Loyalty Award for Overseas Degree Students</small></li>
-          <li>阮維周學術論文獎(2022)<br><small>National International Academic Honorary Award</small></li>
+          <li>國立台灣大學勤學獎學金<br><small>Doctoral Students Scholarship, NTU</small></li>
+          <li>國立台灣大學地理環境資源學系正泓拔尖紮根發展基金博士班學生獎學金<br><small>Doctoral Students Scholarship, Dept. of Geography, NTU</small>
+          </li>
+          <li>國立臺灣大學優秀境外學位生續讀獎勵金<br><small>NTU Loyalty Award for Overseas Degree Students</small></li>
+          <li>阮維周學術論文獎<br><small>National International Academic Honorary Award</small></li>
           <li>2023 年地質地物年會學生論文海報 佳作<br><small>Honorable Mention, Poster Session, 2023 Annual Conference of Geological
               Society Located in Taipei &amp; Chinese Taipei Geophysical Society</small></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ===== 學術BLOG 預覽（最新文章由 script.js 讀 posts.js 自動產生） ===== -->
+    <section id="blog-preview">
+      <div class="container">
+        <h2>學術BLOG</h2>
+        <p class="section-intro">用衛星影像與大地測量觀察災害與地表變動的紀錄與分享。</p>
+        <div class="blog-preview-grid" id="blog-preview-grid"></div>
+        <div class="blog-preview-more"><a href="blog.html" class="btn btn-outline">看全部文章 →</a></div>
       </div>
     </section>
 
@@ -259,12 +269,7 @@
         <p class="section-intro">用鏡頭記錄地景與生活。<a href="https://www.instagram.com/bunzx_photo/" target="_blank">更多作品在
             Instagram →</a></p>
         <div class="gallery-filters" id="gallery-filters"></div>
-        <div class="gallery-wrap">
-          <button class="gallery-nav prev" id="gallery-prev" aria-label="往左">‹</button>
-          <div class="gallery" id="gallery"></div>
-          <button class="gallery-nav next" id="gallery-next" aria-label="往右">›</button>
-        </div>
-        <p class="gallery-hint">← 拖曳或滑動瀏覽，點照片放大 →</p>
+        <div class="gallery" id="gallery"></div>
       </div>
     </section>
 

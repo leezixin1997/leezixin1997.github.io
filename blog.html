@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學術BLOG｜李子昕 LEE ZI XIN</title>
+  <meta name="description" content="李子昕的學術BLOG：衛星影像與大地測量的災害觀測分享">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#home" class="logo">李子昕 LEE ZI XIN</a>
+      <nav>
+        <button class="menu-toggle" aria-label="開啟選單">☰</button>
+        <ul class="nav-links">
+          <li><a href="index.html#about">關於我</a></li>
+          <li><a href="index.html#research">學術研究</a></li>
+          <li><a href="index.html#photography">攝影</a></li>
+          <li><a href="blog.html" class="active">學術BLOG</a></li>
+          <li><a href="index.html#contact">聯絡</a></li>
+          <li><button id="theme-toggle" aria-label="切換深色模式">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>學術BLOG</h1>
+        <p class="section-intro">用衛星影像與大地測量觀察災害與地表變動的紀錄與分享。</p>
+      </div>
+    </section>
+
+    <section class="blog-list-section">
+      <div class="container">
+        <div class="post-list" id="post-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 燈箱（點圖片放大） -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="關閉">✕</button>
+    <button class="lb-prev" aria-label="上一張">‹</button>
+    <figure class="lb-figure protected-wrap">
+      <img id="lb-img" class="protected" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="下一張">›</button>
+  </div>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 李子昕 LEE ZI XIN · 文章與圖片版權所有，未經同意請勿轉載
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

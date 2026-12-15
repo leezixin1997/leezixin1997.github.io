@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2023土耳其地震地表破裂觀測｜李子昕 學術BLOG</title>
+  <meta name="description" content="尋找大地的傷疤：利用 Maxar Technologies 公開的高解析度光學衛星影像，沿東安納托利亞斷層找到連續且很長的地表破裂，Türkoğlu 附近的走向滑移量約 5 公尺。">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html#home" class="logo">李子昕 LEE ZI XIN</a>
+      <nav>
+        <button class="menu-toggle" aria-label="開啟選單">☰</button>
+        <ul class="nav-links">
+          <li><a href="../index.html#about">關於我</a></li>
+          <li><a href="../index.html#research">學術研究</a></li>
+          <li><a href="../index.html#photography">攝影</a></li>
+          <li><a href="../blog.html" class="active">學術BLOG</a></li>
+          <li><a href="../index.html#contact">聯絡</a></li>
+          <li><button id="theme-toggle" aria-label="切換深色模式">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="post">
+      <div class="container post-container">
+        <a href="../blog.html" class="back-link">← 回到學術BLOG</a>
+        <header class="post-header">
+          <h1>2023土耳其地震地表破裂觀測</h1>
+          <div class="post-meta">
+            <span>文／李子昕</span><span>圖／李子昕</span><time>撰寫日期：2023/02/17</time>
+          </div>
+          <div class="tags"><span>Maxar</span><span>高解析度影像</span><span>地表破裂</span><span>東安納托利亞斷層</span></div>
+          <p class="post-source">（內文截取至本人 <a href="https://www.facebook.com/photo?fbid=10220540185245037&amp;set=a.2882613234845" target="_blank" rel="noopener">Facebook</a>，未經同意不得轉載）</p>
+        </header>
+
+        <div class="post-content">
+<h2>尋找大地的傷疤</h2>
+<p>快兩週前發生在土耳其地震震驚了全球，在土耳其和敘利亞造成的死傷慘重。Maxar Technologies在這兩週也免費公開了不少災區高解析度的光學衛星影像提供救災和學術使用。從能取得的影像來看，除了可以很清晰的看到房屋倒塌的災情，也可以在沿著東安納托利亞斷層的影像中，找到連續且非常長的地表破裂。地表破裂多有明顯的走向滑移，且最明顯的地方為蒂爾克奥卢(Türkoğlu)附近，位移量約5公尺左右(使用QGIS的線段測距功能測量)。或許是天氣或資料處理上的因素，</p>
+<figure class="post-figure">
+  <img src="images/2023-turkey-rupture.jpg" alt="2023/02/06 土耳其地震地表破裂（東安納托利亞斷層）。背景：Google Earth；影像：Maxar Technologies。" class="zoomable" loading="lazy">
+  <figcaption>2023/02/06 土耳其地震地表破裂（東安納托利亞斷層）。背景：Google Earth；影像：Maxar Technologies。<span class="zoom-hint">（點圖片可放大）</span></figcaption>
+</figure>
+<p>目前公開的影像能看到的只有這些區域以及有災情的聚落，相信應該還有更多不知道的地方是還沒有公開影像的。有興趣可到Maxar的網址申請<a href="https://www.maxar.com/open-data/turkey-earthquake-2023" target="_blank" rel="noopener">免費影像</a>查看（只需填寫資料即可），我在照片下方也附有照片的ID，應該也可以直接查詢。</p>
+<p>願土耳其和敘利亞早日恢復。</p>
+<p class="post-hashtags"><a href="https://www.facebook.com/hashtag/maxar_technologies" target="_blank" rel="noopener">#Maxar_Technologies</a> <a href="https://www.facebook.com/hashtag/landmonitoringcenterntu" target="_blank" rel="noopener">#LandMonitoringCenterNTU</a></p>
+        </div>
+
+        <nav class="post-pager"><span></span><a href="2024-hualien-landslide.html" class="next"><small>下一篇 →</small>20240403花蓮地震同震山崩觀測</a></nav>
+      </div>
+    </article>
+  </main>
+
+  <!-- 燈箱（點圖片放大） -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="關閉">✕</button>
+    <button class="lb-prev" aria-label="上一張">‹</button>
+    <figure class="lb-figure protected-wrap">
+      <img id="lb-img" class="protected" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="下一張">›</button>
+  </div>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 李子昕 LEE ZI XIN · 文章與圖片版權所有，未經同意請勿轉載
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>運用Sentinel-1雷達影像觀測凱米颱風淹水｜李子昕 學術BLOG</title>
+  <meta name="description" content="凱米颱風侵襲台灣造成中南部嚴重淹水。利用颱風當天的 Sentinel-1 雷達影像，扣除颱風前的水體，初估台中以南到屏東平地的淹水面積可達約 1056 平方公里。">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html#home" class="logo">李子昕 LEE ZI XIN</a>
+      <nav>
+        <button class="menu-toggle" aria-label="開啟選單">☰</button>
+        <ul class="nav-links">
+          <li><a href="../index.html#about">關於我</a></li>
+          <li><a href="../index.html#research">學術研究</a></li>
+          <li><a href="../index.html#photography">攝影</a></li>
+          <li><a href="../blog.html" class="active">學術BLOG</a></li>
+          <li><a href="../index.html#contact">聯絡</a></li>
+          <li><button id="theme-toggle" aria-label="切換深色模式">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="post">
+      <div class="container post-container">
+        <a href="../blog.html" class="back-link">← 回到學術BLOG</a>
+        <header class="post-header">
+          <h1>運用Sentinel-1雷達影像觀測凱米颱風淹水</h1>
+          <div class="post-meta">
+            <span>文／李子昕</span><span>圖／李子昕</span><time>撰寫日期：2024/07/25</time>
+          </div>
+          <div class="tags"><span>Sentinel-1</span><span>合成孔徑雷達</span><span>淹水</span><span>凱米颱風</span></div>
+          <p class="post-source">（內文截取至本人 Facebook，未經同意不得轉載）</p>
+        </header>
+
+        <div class="post-content">
+<p>2024年7月25日，凱米颱風侵襲台灣造成中南部嚴重淹水，有許多地方在颱風後水位依舊沒有退去，致災嚴重。也剛好當天Sentinel1衛星有經過台灣拍到了雷達影像，可以在不受雲霧影響的情況下拍攝地表特徵。</p>
+<p>於是，我用了從ASF平台下載的GRD影像，概略的截取出水體的強度，再扣除了颱風前的水體（使用Sentinel2光學影像截取NDWI）。在大略的抓出凱米颱風主要的淹水區域（圖中紅色區域）後，我也同時借助新聞來比對一些觀察到明顯的淹水地區，基本上都有符合。</p>
+<figure class="post-figure">
+  <img src="images/2024-kaemi-flood.jpg" alt="凱米颱風淹水初步判釋。事件影像：Sentinel-1 2024/07/25 雷達影像 GRD（截取水體 Intensity）；事件前影像：Sentinel-2 2024/07/03 光學影像（截取 NDWI）。" class="zoomable" loading="lazy">
+  <figcaption>凱米颱風淹水初步判釋。事件影像：Sentinel-1 2024/07/25 雷達影像 GRD（截取水體 Intensity）；事件前影像：Sentinel-2 2024/07/03 光學影像（截取 NDWI）。<span class="zoom-hint">（點圖片可放大）</span></figcaption>
+</figure>
+<p>初步估計這一次台中以南到屏東，平地地區（有去除掉海拔200m以上的地區）的淹水面積可達1056平方公里，論面積大小幾乎是一個桃園市的範圍了，不可思議。當然，這個數字包括了從從田裡淹出來的區域，河床滿水的區域（有去除颱風前的水體），可能會有高估，但基本上應該就是在颱風時出現的水體。</p>
+<h2>補充</h2>
+<ol>
+  <li>市區的部分可能因為人造物的關係，雷達反射會比較強。所以可能無法很好的判視（多數水體的反射低）。因為我只做了初步的分類分出反射低的界值所以這部分是觀測的限制。</li>
+  <li>因為影像拍攝的範圍還是有限的，所以台南西邊有一部分不在影像範圍內所以沒有資料。</li>
+  <li>八掌溪橋墩應是潰提導致鐵路路基掏空，用字有點錯誤。</li>
+  <li>此成果目前僅為初步判視，還需要進行更多的驗證，目前僅作為學術分享。</li>
+</ol>
+
+        </div>
+
+        <nav class="post-pager"><a href="2024-hualien-landslide.html" class="prev"><small>← 上一篇</small>20240403花蓮地震同震山崩觀測</a><span></span></nav>
+      </div>
+    </article>
+  </main>
+
+  <!-- 燈箱（點圖片放大） -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="關閉">✕</button>
+    <button class="lb-prev" aria-label="上一張">‹</button>
+    <figure class="lb-figure protected-wrap">
+      <img id="lb-img" class="protected" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="下一張">›</button>
+  </div>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 李子昕 LEE ZI XIN · 文章與圖片版權所有，未經同意請勿轉載
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+
+</html>

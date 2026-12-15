@@ -1,3 +1,6 @@
+/* 網站根目錄（script.js 所在的資料夾），讓 blog/ 底下的頁面也能找到 posts.js 和圖片 */
+const SITE_BASE = new URL(".", document.currentScript ? document.currentScript.src : location.href);
+
 /* 照片清單在 photos.js（用 gen_photos.py 自動產生）。
    index.html 沒有載入 photos.js 的話，這裡會自動補載入。 */
 let PHOTOS = [];
@@ -14,32 +17,45 @@ function captionHTML(p) {
 }
 
 /* ===== 頁尾年份 ===== */
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ===== 深色模式 ===== */
 const themeBtn = document.getElementById("theme-toggle");
 function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+  if (themeBtn) themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
   try { localStorage.setItem("theme", theme); } catch (e) {}
 }
 let savedTheme = null;
 try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
 setTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-themeBtn.addEventListener("click", () =>
+if (themeBtn) themeBtn.addEventListener("click", () =>
   setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark")
 );
 
 /* ===== 手機選單 ===== */
 const menuBtn = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
-menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
-navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-/* ===== 攝影 Gallery ===== */
+// 導覽列沒有「學術BLOG」連結就自動補上（放在「聯絡」前面）
+if (navLinks && !navLinks.querySelector('a[href$="blog.html"]')) {
+  const li = document.createElement("li");
+  li.innerHTML = '<a href="blog.html">學術BLOG</a>';
+  const contact = navLinks.querySelector('a[href$="#contact"]');
+  navLinks.insertBefore(li, contact ? contact.parentElement : navLinks.lastElementChild);
+}
+
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+}
+
+/* ===== 攝影 Gallery（只在有 #gallery 的頁面執行） ===== */
 const gallery = document.getElementById("gallery");
 const filterBox = document.getElementById("gallery-filters");
-let visible = [];   // 目前篩選後顯示的照片（燈箱左右切換用）
+let visible = [];   // 燈箱目前可以左右切換的照片
+if (gallery) {
 
 /* 瀑布流 Gallery
    - 預覽用縮圖（images/photography/thumbs/，gen_photos.py 產生），點開放大才載入完整照片
@@ -144,6 +160,7 @@ if (typeof photos !== "undefined") {
   tag.onerror = () => { console.warn("找不到 photos.js"); initGallery(); };
   document.head.appendChild(tag);
 }
+}   // if (gallery) 結束
 
 /* ===== 燈箱 ===== */
 const lb = document.getElementById("lightbox");
@@ -174,6 +191,7 @@ function closeLightbox() {
   lb.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
+if (lb) {
 lb.querySelector(".lb-close").addEventListener("click", closeLightbox);
 lb.querySelector(".lb-prev").addEventListener("click", e => { e.stopPropagation(); showPhoto(current - 1); });
 lb.querySelector(".lb-next").addEventListener("click", e => { e.stopPropagation(); showPhoto(current + 1); });
@@ -194,13 +212,109 @@ lb.addEventListener("touchend", e => {
   touchX = null;
 });
 
+// 文章裡的圖片（class="zoomable"）：點一下用燈箱放大，可左右切換同一頁的圖片
+const zoomables = [...document.querySelectorAll("img.zoomable")];
+zoomables.forEach((img, i) => {
+  img.addEventListener("click", () => {
+    visible = zoomables.map(z => ({ src: z.dataset.full || z.src, place: z.alt }));
+    openLightbox(i);
+  });
+});
+}   // if (lb) 結束
+
 /* ===== 照片保護：停用右鍵另存、拖曳、長按 ===== */
 document.addEventListener("contextmenu", e => {
-  if (e.target.closest(".protected-wrap, .protected, .hero")) e.preventDefault();
+  if (e.target.closest(".protected-wrap, .protected, .hero, .zoomable, .lightbox")) e.preventDefault();
 });
 document.addEventListener("dragstart", e => {
   if (e.target.tagName === "IMG") e.preventDefault();
 });
+
+/* ===== 學術BLOG：首頁預覽區塊、blog.html 列表、文章上下篇（資料都來自 posts.js） ===== */
+(() => {
+  const listEl = document.getElementById("post-list");
+  const pager = document.querySelector(".post-pager[data-slug]");
+  const photoSec = document.getElementById("photography");
+  let preview = document.getElementById("blog-preview");
+
+  // 首頁沒有「學術BLOG」區塊就自動補在「攝影」前面
+  if (!preview && photoSec) {
+    preview = document.createElement("section");
+    preview.id = "blog-preview";
+    preview.innerHTML = `
+      <div class="container">
+        <h2>學術BLOG</h2>
+        <p class="section-intro">用衛星影像與大地測量觀察災害與地表變動的紀錄與分享。</p>
+        <div class="blog-preview-grid" id="blog-preview-grid"></div>
+        <div class="blog-preview-more"><a href="blog.html" class="btn btn-outline">看全部文章 →</a></div>
+      </div>`;
+    photoSec.parentNode.insertBefore(preview, photoSec);
+  }
+  if (!listEl && !pager && !preview) return;
+
+  const PREVIEW_COUNT = 3;   // 首頁顯示幾篇最新文章
+  const url = path => new URL(path, SITE_BASE).href;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tagsHTML = tags => (tags || []).map(t => `<span>${esc(t)}</span>`).join("");
+
+  function render() {
+    const all = (typeof posts !== "undefined" && Array.isArray(posts))
+      ? [...posts].sort((a, b) => b.date.localeCompare(a.date)) : [];
+    if (!all.length) console.warn("沒有讀到文章清單：請確認網站資料夾裡有 posts.js");
+
+    // 首頁預覽：縮圖 + 日期 + 標題
+    const grid = preview && preview.querySelector(".blog-preview-grid");
+    if (grid) {
+      grid.innerHTML = all.slice(0, PREVIEW_COUNT).map(p => `
+        <a class="preview-card" href="${url(`blog/${p.slug}.html`)}">
+          <div class="preview-img protected-wrap">
+            <img src="${url(`blog/images/${p.slug}-thumb.jpg`)}" alt="${esc(p.title)}" class="protected" loading="lazy">
+          </div>
+          <div class="preview-body">
+            <time>${esc(p.date)}</time>
+            <h3>${esc(p.title)}</h3>
+          </div>
+        </a>`).join("") || '<p class="gallery-empty">文章準備中，敬請期待。</p>';
+    }
+
+    // blog.html：完整列表
+    if (listEl) {
+      listEl.innerHTML = all.map(p => `
+        <a class="post-card" href="${url(`blog/${p.slug}.html`)}">
+          <div class="post-card-img protected-wrap">
+            <img src="${url(`blog/images/${p.slug}-thumb.jpg`)}" alt="${esc(p.title)}" class="protected" loading="lazy">
+          </div>
+          <div class="post-card-body">
+            <time>${esc(p.date)}</time>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.excerpt || "")}</p>
+            <div class="tags">${tagsHTML(p.tags)}</div>
+            <span class="read-more">閱讀全文 →</span>
+          </div>
+        </a>`).join("") || '<p class="gallery-empty">文章準備中，敬請期待。</p>';
+    }
+
+    // 文章頁：上一篇（較舊）、下一篇（較新）
+    if (pager) {
+      const i = all.findIndex(p => p.slug === pager.dataset.slug);
+      const older = i >= 0 ? all[i + 1] : null;
+      const newer = i > 0 ? all[i - 1] : null;
+      pager.innerHTML =
+        (older ? `<a href="${url(`blog/${older.slug}.html`)}" class="prev"><small>← 上一篇</small>${esc(older.title)}</a>` : "<span></span>") +
+        (newer ? `<a href="${url(`blog/${newer.slug}.html`)}" class="next"><small>下一篇 →</small>${esc(newer.title)}</a>` : "<span></span>");
+    }
+  }
+
+  if (typeof posts !== "undefined") {
+    render();
+  } else {
+    const tag = document.createElement("script");
+    tag.src = url("posts.js") + "?v=" + Date.now();   // 避免讀到快取的舊清單
+    tag.onload = render;
+    tag.onerror = () => { console.warn("找不到 posts.js"); render(); };
+    document.head.appendChild(tag);
+  }
+})();
 
 /* ===== 首頁背景人像：index.html 少了這個區塊時自動補上 ===== */
 (() => {
@@ -214,8 +328,8 @@ document.addEventListener("dragstart", e => {
     hero.prepend(div);
   }
   const test = new Image();
-  test.onerror = () => console.warn("找不到首頁人像：images/avatar.JPG");
-  test.src = "images/avatar.JPG";
+  test.onerror = () => console.warn("找不到首頁人像：images/avatar.jpg");
+  test.src = "images/avatar.jpg";
 })();
 
 /* ===== 無人機跟著滑鼠飛（整個網站） =====
@@ -224,11 +338,21 @@ document.addEventListener("dragstart", e => {
    - 放大照片（燈箱）時隱藏
    - 手機／平板（沒有滑鼠）或開啟「減少動態效果」時：維持首頁的自動巡航 */
 (() => {
-  const drone = document.querySelector(".drone-track");
+  let drone = document.querySelector(".drone-track");
   const lightbox = document.getElementById("lightbox");
   const hasMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!drone || !hasMouse || reduceMotion) return;
+  if (!hasMouse || reduceMotion) return;
+
+  // 其他頁面（例如 BLOG）沒有無人機，就自動放一台
+  if (!drone) {
+    drone = document.createElement("div");
+    drone.className = "drone-track";
+    drone.setAttribute("aria-hidden", "true");
+    drone.innerHTML = `<div class="drone-body"><svg class="drone" viewBox="0 0 160 70" width="130"> <path class="drone-arm" d="M30 28h100" /> <path class="drone-arm thin" d="M30 28v-7M130 28v-7" /> <ellipse class="drone-rotor" cx="30" cy="19" rx="24" ry="3" /> <ellipse class="drone-rotor" cx="130" cy="19" rx="24" ry="3" /> <circle class="drone-hub" cx="30" cy="19" r="3" /> <circle class="drone-hub" cx="130" cy="19" r="3" /> <rect class="drone-shell" x="56" y="20" width="48" height="18" rx="9" /> <circle class="drone-led" cx="98" cy="29" r="2.2" /> <path class="drone-arm thin" d="M66 38l-6 18M94 38l6 18M54 56h12M94 56h12" /> <path class="drone-arm thin" d="M80 38v4" /> <circle class="drone-cam" cx="80" cy="47" r="6" /> <circle class="drone-lens" cx="81.5" cy="47" r="2.6" /> </svg></div>`;
+    drone.style.cssText = `position:fixed; left:${innerWidth - 220}px; top:90px;`;
+    document.body.appendChild(drone);
+  }
 
   const FOLLOW_SPEED = 0.16;   // 跟隨速度：越大跟得越緊（0.05 ~ 0.3）
   const MAX_TILT = 16;         // 最大傾斜角度
@@ -238,6 +362,7 @@ document.addEventListener("dragstart", e => {
   // 先記下無人機在首頁的位置，再把它移到 body 底下，改成固定在畫面上
   const start = drone.getBoundingClientRect();
   document.body.appendChild(drone);
+  drone.style.cssText = "";
   drone.classList.add("js-driven");
 
   let mouse = null;
@@ -249,7 +374,7 @@ document.addEventListener("dragstart", e => {
 
   function frame() {
     const w = drone.offsetWidth, h = drone.offsetHeight;
-    drone.classList.toggle("hidden", lightbox.classList.contains("open"));
+    drone.classList.toggle("hidden", !!lightbox && lightbox.classList.contains("open"));
 
     let tx = x, ty = y;                       // 沒有滑鼠位置就停在原地
     if (mouse) {
