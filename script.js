@@ -444,8 +444,8 @@ document.addEventListener("dragstart", e => {
 /* ===== 進場動畫（首頁）=====
    黑色背景 → 旋轉的地球 → 周圍出現衛星、無人機、RTK GNSS
    → 地球往下沉、背景淡出，衛星飛到首頁原本的位置，無人機變成跟著游標的無人機
-   - 每個瀏覽器分頁只播一次（sessionStorage）；點一下或按任意鍵可跳過
-   - 開啟「減少動態效果」或網址有 #段落 時不播放 */
+   - 每次進入首頁（含重新整理、網址 #home）都播放；點一下或按任意鍵可跳過
+   - 開啟「減少動態效果」或網址指定其他段落（#about 等）時不播放 */
 (() => {
   const html = document.documentElement;
   const hero = document.querySelector(".hero");
@@ -453,11 +453,13 @@ document.addEventListener("dragstart", e => {
   const realSat = realSatTrack && realSatTrack.querySelector(".satellite");
   const realDrone = document.querySelector(".drone-track");
   const done = () => { html.classList.remove("intro-pending"); };
-  let seen = false;
-  try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) {}
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!hero || !realSat || !realDrone || seen || reduce || location.hash || scrollY > 10) { done(); return; }
-  try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+  // 每次進入首頁、重新整理、或網址是 #home 都播放；網址指定其他段落（#about 等）就不播
+  const atHome = !location.hash || location.hash === "#home";
+  if (!hero || !realSat || !realDrone || reduce || !atHome) { done(); return; }
+  // 重新整理時瀏覽器會自動捲回上次的位置，播放動畫時改成從頁面最上方開始
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  scrollTo(0, 0);
 
   const SPIN = 1000, APPEAR = 900, FLY = 950;   // 各階段時間（毫秒）
 
