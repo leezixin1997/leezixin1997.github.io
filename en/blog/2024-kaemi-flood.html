@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapping Typhoon Gaemi Flooding with Sentinel-1 Radar Imagery | Lee Zi Xin</title>
+  <meta name="description" content="Typhoon Gaemi caused severe flooding in central and southern Taiwan. Using Sentinel-1 radar imagery acquired on the day of the typhoon and removing pre-existing water bodies, I estimate roughly 1,056 km² of flooded lowland from Taichung to Pingtung.">
+  <link rel="stylesheet" href="../../style.css?v=20261215c">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html#home" class="logo">李子昕 LEE ZI XIN</a>
+      <nav>
+        <button class="menu-toggle" aria-label="Open menu">☰</button>
+        <ul class="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#research">Research</a></li>
+          <li><a href="../index.html#photography">Photography</a></li>
+          <li><a href="../blog.html" class="active">Blog</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="post">
+      <div class="container post-container">
+        <a href="../blog.html" class="back-link">← Back to Blog</a>
+        <header class="post-header">
+          <h1>Mapping Typhoon Gaemi Flooding with Sentinel-1 Radar Imagery</h1>
+          <div class="post-meta">
+            <span>Text &amp; figures: Lee Zi Xin</span><time>Written: 2024/07/25</time>
+          </div>
+          <div class="tags"><span>Sentinel-1</span><span>SAR</span><span>Flooding</span><span>Typhoon Gaemi</span></div>
+          <p class="post-source">(Adapted from my Facebook post and translated from the Chinese original. Please do not reproduce without permission.)</p>
+        </header>
+
+        <div class="post-content">
+<p>On 25 July 2024, Typhoon Gaemi struck Taiwan and caused severe flooding across central and southern Taiwan. In many places the water had still not receded after the typhoon passed, and the damage was serious. As it happened, Sentinel-1 passed over Taiwan that same day and acquired radar imagery, which can capture the ground surface regardless of clouds.</p>
+<p>I used GRD imagery downloaded from the ASF platform to roughly extract water bodies from backscatter intensity, and then removed the water bodies that already existed before the typhoon (extracted with NDWI from Sentinel-2 optical imagery). After roughly mapping the main flooded areas (red in the figure), I compared several clearly flooded locations with news reports, and they generally matched.</p>
+<figure class="post-figure">
+  <img src="../../blog/images/2024-kaemi-flood.jpg" alt="Preliminary flood map of Typhoon Gaemi. Event image: Sentinel-1 GRD, 2024/07/25 (water extracted from backscatter intensity); pre-event image: Sentinel-2, 2024/07/03 (water extracted with NDWI). Map labels are in Chinese." class="zoomable" loading="lazy">
+  <figcaption>Preliminary flood map of Typhoon Gaemi. Event image: Sentinel-1 GRD, 2024/07/25 (water extracted from backscatter intensity); pre-event image: Sentinel-2, 2024/07/03 (water extracted with NDWI). Map labels are in Chinese.<span class="zoom-hint"> (click to enlarge)</span></figcaption>
+</figure>
+<p>My preliminary estimate is that the flooded area on the plains from Taichung south to Pingtung (excluding areas above 200 m elevation) reached about 1,056 km², almost the size of Taoyuan City, which is remarkable. Of course, this number includes water spilling out of farm fields and rivers running bank-full (pre-typhoon water bodies were removed), so it may be an overestimate, but it should essentially represent water that appeared during the typhoon.</p>
+<h2>Notes</h2>
+<ol>
+  <li>In urban areas, man-made structures produce stronger radar returns, so flooding there may not be detected well (most water bodies have low backscatter). Because I only applied a simple threshold to classify low-backscatter pixels, this is a limitation of the observation.</li>
+  <li>The image footprint is limited, so part of western Tainan falls outside the scene and has no data.</li>
+  <li>At the Bazhang River railway bridge, the railway embankment was most likely scoured out after a levee breach; the wording on the map label is not quite accurate.</li>
+  <li>These results are a preliminary interpretation that still needs further validation, and are shared for academic purposes only.</li>
+</ol>
+
+        </div>
+
+        <nav class="post-pager" data-slug="2024-kaemi-flood"></nav>
+      </div>
+    </article>
+  </main>
+
+  <!-- 燈箱（點圖片放大） -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Close">✕</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <figure class="lb-figure protected-wrap">
+      <img id="lb-img" class="protected" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 李子昕 LEE ZI XIN · All text and images are copyrighted. Please do not reproduce without permission.
+    </div>
+  </footer>
+
+  <script src="../../script.js?v=20261215c"></script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Blog | Lee Zi Xin</title>
+  <meta name="description" content="Lee Zi Xin's research blog: observing natural hazards with satellite imagery and geodesy">
+  <link rel="stylesheet" href="../style.css?v=20261215c">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#home" class="logo">李子昕 LEE ZI XIN</a>
+      <nav>
+        <button class="menu-toggle" aria-label="Open menu">☰</button>
+        <ul class="nav-links">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#research">Research</a></li>
+          <li><a href="index.html#photography">Photography</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Blog</h1>
+        <p class="section-intro">Notes on observing natural hazards and surface changes with satellite imagery and geodesy.</p>
+      </div>
+    </section>
+
+    <section class="blog-list-section">
+      <div class="container">
+        <div class="post-list post-grid" id="post-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 燈箱（點圖片放大） -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Close">✕</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <figure class="lb-figure protected-wrap">
+      <img id="lb-img" class="protected" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 李子昕 LEE ZI XIN · All text and images are copyrighted. Please do not reproduce without permission.
+    </div>
+  </footer>
+
+  <script src="../script.js?v=20261215c"></script>
+</body>
+
+</html>

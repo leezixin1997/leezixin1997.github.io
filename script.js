@@ -1,5 +1,23 @@
-/* 網站根目錄（script.js 所在的資料夾），讓 blog/ 底下的頁面也能找到 posts.js 和圖片 */
+/* 網站根目錄（script.js 所在的資料夾），讓 blog/、en/ 底下的頁面也能找到 posts.js 和圖片 */
 const SITE_BASE = new URL(".", document.currentScript ? document.currentScript.src : location.href);
+const siteURL = path => new URL(path, SITE_BASE).href;
+
+/* ===== 語言：<html lang="en"> 的頁面是英文版（放在 en/ 資料夾） ===== */
+const LANG = (document.documentElement.lang || "").toLowerCase().startsWith("en") ? "en" : "zh";
+const T = {
+  zh: {
+    photo: "攝影作品", photosSoon: "照片準備中，敬請期待。", postsSoon: "文章準備中，敬請期待。",
+    blog: "學術BLOG", blogIntro: "用衛星影像與大地測量觀察災害與地表變動的紀錄與分享。", allPosts: "看全部文章 →",
+    prev: "← 上一篇", next: "下一篇 →", langBtn: "EN", langTitle: "Switch to English",
+  },
+  en: {
+    photo: "Photograph", photosSoon: "Photos coming soon.", postsSoon: "Posts coming soon.",
+    blog: "Research Blog", blogIntro: "Notes on observing natural hazards and surface changes with satellite imagery and geodesy.", allPosts: "All posts →",
+    prev: "← Previous", next: "Next →", langBtn: "中文", langTitle: "切換到中文",
+  },
+}[LANG];
+// 依語言決定頁面路徑：英文頁在 en/ 底下
+const langPath = path => (LANG === "en" ? "en/" : "") + path;
 
 /* 照片清單在 photos.js（用 gen_photos.py 自動產生）。
    index.html 沒有載入 photos.js 的話，這裡會自動補載入。 */
@@ -11,7 +29,8 @@ const CAMERA_ICON = `<svg class="icon" viewBox="0 0 24 24" width="14" height="14
 /* 照片說明（地點、設備），兩個都沒填就回傳空字串 */
 function captionHTML(p) {
   const parts = [];
-  if (p.place) parts.push(`<span class="cap-place">${p.place}</span>`);
+  const place = (LANG === "en" && p.place_en) || p.place;
+  if (place) parts.push(`<span class="cap-place">${place}</span>`);
   if (p.device) parts.push(`<span class="cap-device">${CAMERA_ICON}${p.device}</span>`);
   return parts.join("");
 }
@@ -41,9 +60,23 @@ const navLinks = document.querySelector(".nav-links");
 // 導覽列沒有「學術BLOG」連結就自動補上（放在「聯絡」前面）
 if (navLinks && !navLinks.querySelector('a[href$="blog.html"]')) {
   const li = document.createElement("li");
-  li.innerHTML = '<a href="blog.html">學術BLOG</a>';
+  li.innerHTML = `<a href="${siteURL(langPath("blog.html"))}">${LANG === "en" ? "Blog" : T.blog}</a>`;
   const contact = navLinks.querySelector('a[href$="#contact"]');
   navLinks.insertBefore(li, contact ? contact.parentElement : navLinks.lastElementChild);
+}
+
+// ===== 中／英切換按鈕：連到另一個語言的同一頁、同一段落 =====
+if (navLinks && !navLinks.querySelector(".lang-toggle")) {
+  let rel = location.pathname.startsWith(SITE_BASE.pathname)
+    ? decodeURIComponent(location.pathname.slice(SITE_BASE.pathname.length)) : "index.html";
+  if (rel === "" || rel === "en/") rel += "index.html";
+  const target = LANG === "en" ? rel.replace(/^en\//, "") : "en/" + rel;
+  const li = document.createElement("li");
+  li.innerHTML = `<a class="lang-toggle" href="${siteURL(target)}${location.hash}" title="${T.langTitle}" lang="${LANG === "en" ? "zh-Hant" : "en"}">${T.langBtn}</a>`;
+  // 換頁時帶上目前看到的段落（#about 等）
+  li.querySelector("a").addEventListener("click", e => { e.currentTarget.href = siteURL(target) + location.hash; });
+  const themeLi = navLinks.querySelector("#theme-toggle");
+  navLinks.insertBefore(li, themeLi ? themeLi.parentElement : null);
 }
 
 if (menuBtn && navLinks) {
@@ -61,10 +94,11 @@ if (gallery) {
    - 預覽用縮圖（images/photography/thumbs/，gen_photos.py 產生），點開放大才載入完整照片
    - 依 photos.js 裡的 ratio（高/寬）先排好位置，照片載入後淡入，不用等全部載完
    - 照片「由左往右」依序放進目前最短的那一欄 */
-let currentCategory = "全部";
+const ALL = LANG === "en" ? "All" : "全部";
+let currentCategory = ALL;
 let currentCols = 0;
 
-const thumbOf = p => p.src.replace("images/photography/", "images/photography/thumbs/");
+const thumbOf = p => p.src.replace("images/photography/", "images/photography/thumbs/");   // p.src 已是完整網址
 
 function columnCount() {
   const w = gallery.clientWidth;
@@ -76,7 +110,7 @@ function makeItem(p, i) {
   item.className = "gallery-item protected-wrap";
   if (p.ratio) item.style.aspectRatio = `1 / ${p.ratio}`;   // 先留好位置，載入時版面不跳動
   const cap = captionHTML(p);   // 有地點或設備才顯示說明列
-  item.innerHTML = `<img src="${thumbOf(p)}" alt="${p.place || "攝影作品"}" class="protected" loading="lazy" decoding="async">` +
+  item.innerHTML = `<img src="${thumbOf(p)}" alt="${(LANG === "en" && p.place_en) || p.place || T.photo}" class="protected" loading="lazy" decoding="async">` +
     (cap ? `<figcaption>${cap}</figcaption>` : "");
   const img = item.querySelector("img");
   img.onload = () => img.classList.add("loaded");
@@ -94,7 +128,7 @@ function makeItem(p, i) {
 }
 
 function showEmpty() {
-  gallery.innerHTML = '<p class="gallery-empty">照片準備中，敬請期待。</p>';
+  gallery.innerHTML = `<p class="gallery-empty">${T.photosSoon}</p>`;
 }
 
 function layoutGallery() {
@@ -116,7 +150,8 @@ function layoutGallery() {
 
 function renderGallery(category) {
   currentCategory = category;
-  visible = category === "全部" ? PHOTOS : PHOTOS.filter(p => p.category === category);
+  visible = (category === ALL ? PHOTOS : PHOTOS.filter(p => p.category === category))
+    .map(p => ({ ...p, src: siteURL(p.src) }));   // 轉成完整網址，en/ 底下的頁面也找得到照片
   layoutGallery();
 }
 
@@ -135,7 +170,7 @@ function initGallery() {
   // 只用有填的分類做按鈕；一個分類都沒有就不顯示篩選列
   filterBox.innerHTML = "";
   const usedCategories = [...new Set(PHOTOS.map(p => p.category).filter(Boolean))];
-  const categories = usedCategories.length ? ["全部", ...usedCategories] : [];
+  const categories = usedCategories.length ? [ALL, ...usedCategories] : [];
   categories.forEach((c, i) => {
     const btn = document.createElement("button");
     btn.textContent = c;
@@ -147,7 +182,7 @@ function initGallery() {
     });
     filterBox.appendChild(btn);
   });
-  renderGallery("全部");
+  renderGallery(ALL);
 }
 
 if (typeof photos !== "undefined") {
@@ -155,7 +190,7 @@ if (typeof photos !== "undefined") {
 } else {
   // index.html 沒有 <script src="photos.js">：自動載入
   const tag = document.createElement("script");
-  tag.src = "photos.js?v=" + Date.now();   // 加時間參數，避免讀到瀏覽器快取的舊清單
+  tag.src = siteURL("photos.js") + "?v=" + Date.now();   // 加時間參數，避免讀到瀏覽器快取的舊清單
   tag.onload = initGallery;
   tag.onerror = () => { console.warn("找不到 photos.js"); initGallery(); };
   document.head.appendChild(tag);
@@ -177,7 +212,7 @@ function showPhoto(i) {
     const q = visible[(j + visible.length) % visible.length];
     if (q) new Image().src = q.src;
   });
-  lbImg.alt = p.place || "攝影作品";
+  lbImg.alt = (LANG === "en" && p.place_en) || p.place || T.photo;
   lbCap.innerHTML = captionHTML(p);
 }
 function openLightbox(i) {
@@ -243,30 +278,35 @@ document.addEventListener("dragstart", e => {
     preview.id = "blog-preview";
     preview.innerHTML = `
       <div class="container">
-        <h2>學術BLOG</h2>
-        <p class="section-intro">用衛星影像與大地測量觀察災害與地表變動的紀錄與分享。</p>
+        <h2>${T.blog}</h2>
+        <p class="section-intro">${T.blogIntro}</p>
         <div class="blog-preview-grid" id="blog-preview-grid"></div>
-        <div class="blog-preview-more"><a href="blog.html" class="btn btn-outline">看全部文章 →</a></div>
+        <div class="blog-preview-more"><a href="${siteURL(langPath("blog.html"))}" class="btn btn-outline">${T.allPosts}</a></div>
       </div>`;
     photoSec.parentNode.insertBefore(preview, photoSec);
   }
   if (!listEl && !pager && !preview) return;
 
   const PREVIEW_COUNT = 3;   // 首頁顯示幾篇最新文章
-  const url = path => new URL(path, SITE_BASE).href;
+  const url = siteURL;
+  const postURL = p => url(langPath(`blog/${p.slug}.html`));
+  // 英文頁優先用 title_en / excerpt_en / tags_en，沒有就用中文
+  const loc = p => LANG === "en"
+    ? { ...p, title: p.title_en || p.title, excerpt: p.excerpt_en || p.excerpt, tags: p.tags_en || p.tags }
+    : p;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tagsHTML = tags => (tags || []).map(t => `<span>${esc(t)}</span>`).join("");
 
   function render() {
     const all = (typeof posts !== "undefined" && Array.isArray(posts))
-      ? [...posts].sort((a, b) => b.date.localeCompare(a.date)) : [];
+      ? [...posts].sort((a, b) => b.date.localeCompare(a.date)).map(loc) : [];
     if (!all.length) console.warn("沒有讀到文章清單：請確認網站資料夾裡有 posts.js");
 
     // 首頁預覽：縮圖 + 日期 + 標題
     const grid = preview && preview.querySelector(".blog-preview-grid");
     if (grid) {
       grid.innerHTML = all.slice(0, PREVIEW_COUNT).map(p => `
-        <a class="preview-card" href="${url(`blog/${p.slug}.html`)}">
+        <a class="preview-card" href="${postURL(p)}">
           <div class="preview-img protected-wrap">
             <img src="${url(`blog/images/${p.slug}-thumb.jpg`)}" alt="${esc(p.title)}" class="protected" loading="lazy">
           </div>
@@ -274,14 +314,14 @@ document.addEventListener("dragstart", e => {
             <time>${esc(p.date)}</time>
             <h3>${esc(p.title)}</h3>
           </div>
-        </a>`).join("") || '<p class="gallery-empty">文章準備中，敬請期待。</p>';
+        </a>`).join("") || `<p class="gallery-empty">${T.postsSoon}</p>`;
     }
 
     // blog.html：完整列表（方塊排列）
     if (listEl) {
       listEl.classList.add("post-grid");
       listEl.innerHTML = all.map(p => `
-        <a class="preview-card" href="${url(`blog/${p.slug}.html`)}">
+        <a class="preview-card" href="${postURL(p)}">
           <div class="preview-img protected-wrap">
             <img src="${url(`blog/images/${p.slug}-thumb.jpg`)}" alt="${esc(p.title)}" class="protected" loading="lazy">
           </div>
@@ -290,7 +330,7 @@ document.addEventListener("dragstart", e => {
             <h3>${esc(p.title)}</h3>
             ${p.excerpt ? `<p class="preview-excerpt">${esc(p.excerpt)}</p>` : ""}
           </div>
-        </a>`).join("") || '<p class="gallery-empty">文章準備中，敬請期待。</p>';
+        </a>`).join("") || `<p class="gallery-empty">${T.postsSoon}</p>`;
     }
 
     // 文章頁：上一篇（較舊）、下一篇（較新）
@@ -299,8 +339,8 @@ document.addEventListener("dragstart", e => {
       const older = i >= 0 ? all[i + 1] : null;
       const newer = i > 0 ? all[i - 1] : null;
       pager.innerHTML =
-        (older ? `<a href="${url(`blog/${older.slug}.html`)}" class="prev"><small>← 上一篇</small>${esc(older.title)}</a>` : "<span></span>") +
-        (newer ? `<a href="${url(`blog/${newer.slug}.html`)}" class="next"><small>下一篇 →</small>${esc(newer.title)}</a>` : "<span></span>");
+        (older ? `<a href="${postURL(older)}" class="prev"><small>${T.prev}</small>${esc(older.title)}</a>` : "<span></span>") +
+        (newer ? `<a href="${postURL(newer)}" class="next"><small>${T.next}</small>${esc(newer.title)}</a>` : "<span></span>");
     }
   }
 
@@ -328,7 +368,7 @@ document.addEventListener("dragstart", e => {
   }
   const test = new Image();
   test.onerror = () => console.warn("找不到首頁人像：images/avatar.jpg");
-  test.src = "images/avatar.jpg";
+  test.src = siteURL("images/avatar.jpg");
 })();
 
 /* ===== 無人機跟著滑鼠飛（整個網站） =====

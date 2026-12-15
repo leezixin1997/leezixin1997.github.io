@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surface Ruptures of the 2023 Türkiye Earthquake | Lee Zi Xin</title>
+  <meta name="description" content="Searching for the Earth's scars: using high-resolution optical imagery released by Maxar Technologies, I traced long, continuous surface ruptures along the East Anatolian Fault, with about 5 m of strike-slip offset near Türkoğlu.">
+  <link rel="stylesheet" href="../../style.css?v=20261215c">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html#home" class="logo">李子昕 LEE ZI XIN</a>
+      <nav>
+        <button class="menu-toggle" aria-label="Open menu">☰</button>
+        <ul class="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#research">Research</a></li>
+          <li><a href="../index.html#photography">Photography</a></li>
+          <li><a href="../blog.html" class="active">Blog</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="post">
+      <div class="container post-container">
+        <a href="../blog.html" class="back-link">← Back to Blog</a>
+        <header class="post-header">
+          <h1>Surface Ruptures of the 2023 Türkiye Earthquake</h1>
+          <div class="post-meta">
+            <span>Text &amp; figures: Lee Zi Xin</span><time>Written: 2023/02/17</time>
+          </div>
+          <div class="tags"><span>Maxar</span><span>High-resolution imagery</span><span>Surface rupture</span><span>East Anatolian Fault</span></div>
+          <p class="post-source">(Adapted from my <a href="https://www.facebook.com/photo?fbid=10220540185245037&amp;set=a.2882613234845" target="_blank" rel="noopener">Facebook</a> post and translated from the Chinese original. Please do not reproduce without permission.)</p>
+        </header>
+
+        <div class="post-content">
+<h2>Searching for the Earth's scars</h2>
+<p>Nearly two weeks ago, the earthquake in Türkiye shocked the world and caused devastating casualties in Türkiye and Syria. Over these two weeks, Maxar Technologies has released a large amount of high-resolution optical satellite imagery of the affected areas free of charge for disaster response and research. In the available images, besides the clearly visible collapsed buildings, long and continuous surface ruptures can be found along the East Anatolian Fault. The ruptures mostly show clear strike-slip offsets, most evident near Türkoğlu, where the displacement is about 5 m (measured with the line-measuring tool in QGIS).</p>
+<figure class="post-figure">
+  <img src="../../blog/images/2023-turkey-rupture.jpg" alt="Surface ruptures of the 6 February 2023 Türkiye earthquake along the East Anatolian Fault. Background: Google Earth; imagery: Maxar Technologies." class="zoomable" loading="lazy">
+  <figcaption>Surface ruptures of the 6 February 2023 Türkiye earthquake along the East Anatolian Fault. Background: Google Earth; imagery: Maxar Technologies.<span class="zoom-hint"> (click to enlarge)</span></figcaption>
+</figure>
+<p>Perhaps because of weather or data processing, the images released so far only cover these areas and the damaged settlements; there are probably many more places for which imagery has not yet been released. If you are interested, you can request the <a href="https://www.maxar.com/open-data/turkey-earthquake-2023" target="_blank" rel="noopener">free imagery</a> from Maxar's website (you only need to fill in a form). I have included the image IDs below each panel, so they can be looked up directly.</p>
+<p>May Türkiye and Syria recover soon.</p>
+<p class="post-hashtags"><a href="https://www.facebook.com/hashtag/maxar_technologies" target="_blank" rel="noopener">#Maxar_Technologies</a> <a href="https://www.facebook.com/hashtag/landmonitoringcenterntu" target="_blank" rel="noopener">#LandMonitoringCenterNTU</a></p>
+        </div>
+
+        <nav class="post-pager" data-slug="2023-turkey-rupture"></nav>
+      </div>
+    </article>
+  </main>
+
+  <!-- 燈箱（點圖片放大） -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Close">✕</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <figure class="lb-figure protected-wrap">
+      <img id="lb-img" class="protected" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 李子昕 LEE ZI XIN · All text and images are copyrighted. Please do not reproduce without permission.
+    </div>
+  </footer>
+
+  <script src="../../script.js?v=20261215c"></script>
+</body>
+
+</html>
