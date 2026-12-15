@@ -443,7 +443,7 @@ document.addEventListener("dragstart", e => {
 
 /* ===== 進場動畫（首頁）=====
    黑色背景 → 旋轉的地球 → 周圍出現衛星、無人機、RTK GNSS
-   → 地球往下沉、背景淡出，衛星飛到首頁原本的位置，無人機變成跟著游標的無人機
+   → 地球放大並淡出、背景淡出，衛星飛到首頁原本的位置，無人機變成跟著游標的無人機
    - 每次進入首頁（含重新整理、網址 #home）都播放；點一下或按任意鍵可跳過
    - 開啟「減少動態效果」或網址指定其他段落（#about 等）時不播放 */
 (() => {
@@ -567,10 +567,15 @@ document.addEventListener("dragstart", e => {
   const timers = [];
   timers.push(setTimeout(() => {
     overlay.classList.add("flying");   // 線條顏色漸漸換回網頁上的配色
-    run(globe, [{ transform: "translateY(0) scale(1)", opacity: 1 }, { transform: "translateY(60vh) scale(.7)", opacity: 0 }],
+    // 地球放大並淡出（GLOBE_SCALE：最後放大的倍數）
+    const GLOBE_SCALE = 6;
+    run(globe, [{ transform: "scale(1)", opacity: 1 },
+                { transform: `scale(${1 + (GLOBE_SCALE - 1) * 0.3})`, opacity: 0.85, offset: 0.4 },
+                { transform: `scale(${GLOBE_SCALE})`, opacity: 0 }],
       { duration: FLY, easing: "ease-in" });
-    run(rtk, [{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(55vh)", opacity: 0 }],
-      { duration: FLY, easing: "ease-in" });
+    // RTK 稍微往下並淡出
+    run(rtk, [{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(30px)", opacity: 0 }],
+      { duration: FLY * 0.6, easing: "ease-in" });
     run(overlay, [{ backgroundColor: "rgba(0,0,0,1)" }, { backgroundColor: "rgba(0,0,0,0)" }], { duration: FLY, easing: "ease-in-out" });
     flyTo(sat, realSat.getBoundingClientRect());
     flyTo(drone, realDrone.getBoundingClientRect());
