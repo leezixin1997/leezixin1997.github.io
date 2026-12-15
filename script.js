@@ -1,12 +1,6 @@
-/* =========================================================
-   攝影作品清單（可以用 gen_photos.py 自動產生）
-   - src：照片路徑（放在 images/photography/）
-   - device：拍攝設備（gen_photos.py 會從 EXIF 自動讀取）
-   - place：地點　category：分類（都可留空 ""；有填分類才會出現篩選按鈕）
-   ========================================================= */
-const photos = [
-  { src: "images/photography/photo01.jpg", device: "", place: "", category: "" },
-];
+/* 照片清單在 photos.js（用 gen_photos.py 自動產生），這裡讀取它 */
+const PHOTOS = (typeof photos !== "undefined" && Array.isArray(photos)) ? photos : [];
+if (!PHOTOS.length) console.warn("photos.js 裡沒有照片，請執行 python gen_photos.py");
 
 /* 相機 icon */
 const CAMERA_ICON = `<svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
@@ -57,16 +51,25 @@ function makeItem(p, i) {
   const cap = captionHTML(p);   // 有地點或設備才顯示說明列
   item.innerHTML = `<img src="${p.src}" alt="${p.place || "攝影作品"}" class="protected">` +
     (cap ? `<figcaption>${cap}</figcaption>` : "");
-  item.querySelector("img").onerror = () => item.remove();   // 找不到照片就自動隱藏
+  item.querySelector("img").onerror = () => {   // 找不到照片就自動隱藏，並在主控台提示
+    console.warn("找不到照片：", p.src);
+    item.remove();
+    if (!gallery.querySelector(".gallery-item")) showEmpty();
+  };
   item.addEventListener("click", () => { if (!dragged) openLightbox(i); });
   return item;
 }
 
+function showEmpty() {
+  gallery.innerHTML = '<p class="gallery-empty">照片準備中，敬請期待。</p>';
+}
+
 function renderGallery(category) {
   currentCategory = category;
-  visible = category === "全部" ? photos : photos.filter(p => p.category === category);
+  visible = category === "全部" ? PHOTOS : PHOTOS.filter(p => p.category === category);
   gallery.innerHTML = "";
   visible.forEach((p, i) => gallery.appendChild(makeItem(p, i)));
+  if (!visible.length) showEmpty();
   gallery.scrollLeft = 0;
   updateArrows();
 }
@@ -136,7 +139,7 @@ window.addEventListener("resize", updateArrows);
 gallery.addEventListener("load", updateArrows, true);   // 照片載入後寬度會變
 
 // 只用有填的分類做按鈕；一個分類都沒有就不顯示篩選列
-const usedCategories = [...new Set(photos.map(p => p.category).filter(Boolean))];
+const usedCategories = [...new Set(PHOTOS.map(p => p.category).filter(Boolean))];
 const categories = usedCategories.length ? ["全部", ...usedCategories] : [];
 categories.forEach((c, i) => {
   const btn = document.createElement("button");
@@ -215,9 +218,9 @@ document.addEventListener("dragstart", e => {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!drone || !hasMouse || reduceMotion) return;
 
-  const FOLLOW_SPEED = 0.16;   // 跟隨速度：越大跟得越緊（0.05 ~ 0.3）
+  const FOLLOW_SPEED = 0.1;   // 跟隨速度：越大跟得越緊（0.05 ~ 0.3）
   const MAX_TILT = 16;         // 最大傾斜角度
-  const OFFSET_X = 18;         // 停在游標右邊多少 px
+  const OFFSET_X = 10;         // 停在游標右邊多少 px
   const OFFSET_Y = 8;          // 停在游標上方多少 px
 
   // 先記下無人機在首頁的位置，再把它移到 body 底下，改成固定在畫面上

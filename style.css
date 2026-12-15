@@ -210,6 +210,7 @@ footer {
 .gallery-nav:disabled { opacity: 0; pointer-events: none; }
 .gallery-nav.prev { left: -14px; }
 .gallery-nav.next { right: -14px; }
+.gallery-empty { color: var(--muted); padding: 3rem 0; cursor: default; }
 .gallery-hint { color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; }
 .gallery-item figcaption {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
@@ -255,7 +256,7 @@ img.protected {
 [data-theme="dark"] { --portrait-opacity: 0.40; }
 .hero-portrait {
   position: absolute; top: 0; right: 0; bottom: 0; width: 55%; z-index: 0;
-  background: url("images/avatar.jpg") center top / cover no-repeat;   /* center top：以照片上方（臉）為主 */
+  background: url("images/avatar.JPG") center top / cover no-repeat;   /* center top：以照片上方（臉）為主 */
   opacity: var(--portrait-opacity);
   /* 往左、往下淡出，和背景自然融合 */
   -webkit-mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(to top, transparent, #000 30%);
