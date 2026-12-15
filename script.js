@@ -5,47 +5,7 @@
    - place：地點　category：分類（都可留空 ""；有填分類才會出現篩選按鈕）
    ========================================================= */
 const photos = [
-  { src: "images/photography/1040186.jpg", device: "Panasonic DMC-LX100", place: "", category: "" },
-  { src: "images/photography/1040266.jpg", device: "Panasonic DMC-LX100", place: "", category: "" },
-  { src: "images/photography/20250201_113600940.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250201_155555314.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250220_201645330.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250222_072735064.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250222_081245693.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250222_143044616.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250224_071228303.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250301_121919253.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250310_150939948.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250310_160501685.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250405_175133708.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250612_182911416.JPG", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250613_123002353.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250614_080650912.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250814_093121043.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250927_075625899.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250927_100805088.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250928_131946556.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20250928_135408315.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20251130_213357419.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20251229_093819339.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20251230_121319759.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20260530_184634271.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/20260531_123448645.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/DSC_0000_BURST20250221084347422_COVER.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/DSC_0006_BURST20250129100312201.jpg", device: "Sony XPERIA 1 VI", place: "", category: "" },
-  { src: "images/photography/DSCF4626.jpg", device: "FUJIFILM X-T3", place: "", category: "" },
-  { src: "images/photography/DSCF6116.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF6387.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF6452.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF6700.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF6736.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF6929.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF6935.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF6941.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF7014.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF7310.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF7407.jpg", device: "FUJIFILM X100T", place: "", category: "" },
-  { src: "images/photography/DSCF7439.jpg", device: "FUJIFILM X100T", place: "", category: "" },
+  { src: "images/photography/photo01.jpg", device: "", place: "", category: "" },
 ];
 
 /* 相機 icon */
@@ -67,10 +27,10 @@ const themeBtn = document.getElementById("theme-toggle");
 function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
-  try { localStorage.setItem("theme", theme); } catch (e) { }
+  try { localStorage.setItem("theme", theme); } catch (e) {}
 }
 let savedTheme = null;
-try { savedTheme = localStorage.getItem("theme"); } catch (e) { }
+try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
 setTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 themeBtn.addEventListener("click", () =>
   setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark")
@@ -87,20 +47,93 @@ const gallery = document.getElementById("gallery");
 const filterBox = document.getElementById("gallery-filters");
 let visible = [];   // 目前篩選後顯示的照片（燈箱左右切換用）
 
+/* 拖拉式 Gallery：照片排成一列，用滑鼠拖曳、觸控滑動或左右按鈕瀏覽 */
+let currentCategory = "全部";
+let dragged = false;          // 剛剛是不是在拖曳（拖曳結束時不要打開燈箱）
+
+function makeItem(p, i) {
+  const item = document.createElement("figure");
+  item.className = "gallery-item protected-wrap";
+  const cap = captionHTML(p);   // 有地點或設備才顯示說明列
+  item.innerHTML = `<img src="${p.src}" alt="${p.place || "攝影作品"}" class="protected">` +
+    (cap ? `<figcaption>${cap}</figcaption>` : "");
+  item.querySelector("img").onerror = () => item.remove();   // 找不到照片就自動隱藏
+  item.addEventListener("click", () => { if (!dragged) openLightbox(i); });
+  return item;
+}
+
 function renderGallery(category) {
+  currentCategory = category;
   visible = category === "全部" ? photos : photos.filter(p => p.category === category);
   gallery.innerHTML = "";
-  visible.forEach((p, i) => {
-    const item = document.createElement("figure");
-    item.className = "gallery-item protected-wrap";
-    const cap = captionHTML(p);   // 有地點或設備才顯示說明列
-    item.innerHTML = `<img src="${p.src}" alt="${p.place || "攝影作品"}" loading="lazy" class="protected">` +
-      (cap ? `<figcaption>${cap}</figcaption>` : "");
-    item.querySelector("img").onerror = () => item.remove();   // 找不到照片就自動隱藏
-    item.addEventListener("click", () => openLightbox(i));
-    gallery.appendChild(item);
-  });
+  visible.forEach((p, i) => gallery.appendChild(makeItem(p, i)));
+  gallery.scrollLeft = 0;
+  updateArrows();
 }
+
+/* --- 滑鼠拖曳（含放開後的慣性滑動）；手機用原生的手指滑動 --- */
+let isDown = false, startX = 0, startScroll = 0, lastX = 0, lastT = 0, velocity = 0, momentumId = null;
+
+gallery.addEventListener("pointerdown", e => {
+  if (e.pointerType !== "mouse" || e.button !== 0) return;
+  isDown = true; dragged = false;
+  startX = lastX = e.clientX; startScroll = gallery.scrollLeft;
+  lastT = performance.now(); velocity = 0;
+  cancelAnimationFrame(momentumId);
+});
+window.addEventListener("pointermove", e => {
+  if (!isDown) return;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 5 && !dragged) { dragged = true; gallery.classList.add("dragging"); }
+  if (!dragged) return;
+  gallery.scrollLeft = startScroll - dx;
+  const now = performance.now();
+  velocity = (e.clientX - lastX) / Math.max(1, now - lastT);   // px / ms
+  lastX = e.clientX; lastT = now;
+});
+window.addEventListener("pointerup", () => {
+  if (!isDown) return;
+  isDown = false;
+  gallery.classList.remove("dragging");
+  if (dragged) {
+    let v = velocity * 16;   // 換成每一格畫面要移動的距離
+    const step = () => {
+      if (Math.abs(v) < 0.5) return;
+      gallery.scrollLeft -= v;
+      v *= 0.94;             // 摩擦力：越小停得越快
+      momentumId = requestAnimationFrame(step);
+    };
+    step();
+    setTimeout(() => { dragged = false; }, 0);   // 讓這次的 click 先被忽略
+  }
+});
+// 不要讓瀏覽器把拖曳當成選取文字或拖曳圖片
+gallery.addEventListener("dragstart", e => e.preventDefault());
+
+/* --- 滑鼠滾輪上下滾動時，改成左右移動 --- */
+gallery.addEventListener("wheel", e => {
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;   // 觸控板本來就在左右滑，不處理
+  const max = gallery.scrollWidth - gallery.clientWidth;
+  const atStart = gallery.scrollLeft <= 0 && e.deltaY < 0;
+  const atEnd = gallery.scrollLeft >= max - 1 && e.deltaY > 0;
+  if (atStart || atEnd) return;   // 到頭或到尾時讓頁面正常往下捲
+  e.preventDefault();
+  gallery.scrollLeft += e.deltaY;
+}, { passive: false });
+
+/* --- 左右按鈕 --- */
+const prevBtn = document.getElementById("gallery-prev");
+const nextBtn = document.getElementById("gallery-next");
+function updateArrows() {
+  const max = gallery.scrollWidth - gallery.clientWidth;
+  prevBtn.disabled = gallery.scrollLeft <= 2;
+  nextBtn.disabled = gallery.scrollLeft >= max - 2;
+}
+prevBtn.addEventListener("click", () => gallery.scrollBy({ left: -gallery.clientWidth * 0.8, behavior: "smooth" }));
+nextBtn.addEventListener("click", () => gallery.scrollBy({ left: gallery.clientWidth * 0.8, behavior: "smooth" }));
+gallery.addEventListener("scroll", updateArrows, { passive: true });
+window.addEventListener("resize", updateArrows);
+gallery.addEventListener("load", updateArrows, true);   // 照片載入後寬度會變
 
 // 只用有填的分類做按鈕；一個分類都沒有就不顯示篩選列
 const usedCategories = [...new Set(photos.map(p => p.category).filter(Boolean))];

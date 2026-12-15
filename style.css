@@ -177,15 +177,40 @@ footer {
   padding: 0.35rem 1rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem;
 }
 .gallery-filters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-/* 瀑布流：欄數由 script.js 依螢幕寬度決定（3 / 2 / 1 欄） */
-.gallery { display: flex; gap: 1rem; align-items: flex-start; }
-.gallery-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1rem; }
-.gallery-item {
-  margin: 0; position: relative;
-  border-radius: 10px; overflow: hidden; cursor: zoom-in;
+/* 拖拉式 Gallery：照片高度一致，橫向排成一列 */
+.gallery-wrap { position: relative; }
+.gallery {
+  display: flex; gap: 1rem; overflow-x: auto; overflow-y: hidden;
+  padding-bottom: 0.75rem; cursor: grab;
+  scroll-snap-type: x proximity;          /* 停下時對齊到照片邊緣 */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
 }
-.gallery-item img { width: 100%; display: block; transition: transform 0.4s; }
-.gallery-item:hover img { transform: scale(1.04); }
+.gallery.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.gallery.dragging .gallery-item { pointer-events: none; }
+.gallery::-webkit-scrollbar { height: 6px; }
+.gallery::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.gallery-item {
+  flex: 0 0 auto; margin: 0; position: relative;
+  height: var(--gallery-height); border-radius: 10px; overflow: hidden;
+  scroll-snap-align: start;
+}
+:root { --gallery-height: 440px; }        /* 照片顯示高度，想大一點就改這裡 */
+.gallery-item img { height: 100%; width: auto; display: block; transition: transform 0.4s; }
+.gallery-item:hover img { transform: scale(1.03); }
+
+/* 左右按鈕 */
+.gallery-nav {
+  position: absolute; top: calc(50% - 0.375rem); transform: translateY(-50%); z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255, 255, 255, 0.9); color: #1f2933; font-size: 1.6rem; line-height: 1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); transition: opacity 0.2s;
+}
+.gallery-nav:disabled { opacity: 0; pointer-events: none; }
+.gallery-nav.prev { left: -14px; }
+.gallery-nav.next { right: -14px; }
+.gallery-hint { color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; }
 .gallery-item figcaption {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
   padding: 2rem 1rem 0.75rem; color: #fff; font-size: 0.9rem;
@@ -225,6 +250,107 @@ img.protected {
 .protected-wrap { position: relative; }
 .protected-wrap::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 
+/* ===== 首頁背景人像 ===== */
+:root { --portrait-opacity: 0.55; }              /* 0 = 看不見，1 = 完全不透明 */
+[data-theme="dark"] { --portrait-opacity: 0.40; }
+.hero-portrait {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 55%; z-index: 0;
+  background: url("images/avatar.jpg") center top / cover no-repeat;   /* center top：以照片上方（臉）為主 */
+  opacity: var(--portrait-opacity);
+  /* 往左、往下淡出，和背景自然融合 */
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(to top, transparent, #000 30%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(to top, transparent, #000 30%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.hero-inner { min-height: 300px; }
+
+/* ===== 首頁動畫小物：衛星、無人機 ===== */
+:root {
+  --decor-line: #334155;     /* 線條顏色 */
+  --decor-fill: #f8fafc;     /* 機身顏色 */
+  --decor-panel: #1d4ed8;    /* 太陽能板 */
+  --decor-gold: #d4a017;     /* 衛星金箔 */
+}
+[data-theme="dark"] {
+  --decor-line: #cbd5e1;
+  --decor-fill: #1e293b;
+  --decor-panel: #3b82f6;
+}
+.hero-decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.hero-decor svg { display: block; overflow: visible; }
+.hero-decor * { transform-box: fill-box; }
+
+/* --- 衛星 --- */
+.sat-track {
+  position: absolute; top: 14px; left: -180px;
+  animation: sat-fly 60s linear infinite;          /* 飛過一次的時間，數字越大越慢 */
+}
+.sat-body { animation: sat-sway 9s ease-in-out infinite; display: flex; flex-direction: column; align-items: center; }
+.sat-panel rect { fill: var(--decor-panel); stroke: var(--decor-line); stroke-width: 1.5; }
+.sat-panel path { stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.2; fill: none; }
+.sat-core { fill: var(--decor-gold); stroke: var(--decor-line); stroke-width: 1.5; }
+.sat-foil { stroke: rgba(0, 0, 0, 0.25); stroke-width: 1; fill: none; }
+.sat-strut { stroke: var(--decor-line); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.sat-dish { fill: var(--decor-fill); stroke: var(--decor-line); stroke-width: 1.5; }
+.sat-led { fill: #22c55e; animation: blink 2.2s ease-in-out infinite; }
+.sat-signal { margin-top: 2px; }
+.sat-signal path {
+  fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; opacity: 0;
+  animation: signal 2.4s ease-out infinite;
+}
+.sat-signal path:nth-child(2) { animation-delay: 0.4s; }
+.sat-signal path:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes sat-fly {
+  0%   { left: -180px;            transform: translateY(18px); }
+  50%  {                           transform: translateY(0); }
+  100% { left: calc(100% + 40px); transform: translateY(18px); }
+}
+@keyframes sat-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes signal {
+  0%   { opacity: 0;   transform: translateY(-4px); }
+  30%  { opacity: 0.9; }
+  100% { opacity: 0;   transform: translateY(8px); }
+}
+
+/* --- 無人機 --- */
+.drone-track {
+  position: absolute; top: 14%; right: 36%;   /* 在文字和人像之間巡航 */
+  animation: drone-patrol 16s ease-in-out infinite;
+}
+.drone-body { animation: drone-hover 2.6s ease-in-out infinite; }
+.drone-arm { stroke: var(--decor-line); stroke-width: 4; stroke-linecap: round; fill: none; }
+.drone-arm.thin { stroke-width: 2.5; }
+.drone-shell { fill: var(--decor-fill); stroke: var(--decor-line); stroke-width: 2; }
+.drone-hub { fill: var(--decor-line); }
+.drone-rotor {
+  fill: var(--decor-line); opacity: 0.45;
+  transform-origin: center; animation: rotor 0.12s linear infinite;
+}
+.drone-rotor:nth-of-type(2) { animation-delay: -0.06s; }
+.drone-led { fill: #ef4444; animation: blink 1s steps(2, start) infinite; }
+.drone-cam { fill: var(--decor-line); }
+.drone-lens { fill: var(--accent); }
+
+@keyframes drone-patrol {
+  0%, 100% { transform: translateX(0)     rotate(0deg); }
+  20%      { transform: translateX(-90px) rotate(-5deg); }   /* 往左飛時機身前傾 */
+  35%      { transform: translateX(-120px) rotate(0deg); }
+  60%      { transform: translateX(-40px) rotate(4deg); }
+  75%      { transform: translateX(10px)  rotate(0deg); }
+}
+@keyframes drone-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes rotor { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.15); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+/* 使用者在系統設定「減少動態效果」時，動畫小物停住不動 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-decor * { animation: none !important; }
+  .sat-track { left: 60%; }
+}
+
 /* ===== 手機版 ===== */
 @media (max-width: 720px) {
   .menu-toggle { display: block; }
@@ -242,4 +368,13 @@ img.protected {
   .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
   .timeline.compact li { grid-template-columns: 1fr; }
   .lb-prev, .lb-next { font-size: 2rem; padding: 0.5rem; }
+  :root { --gallery-height: 300px; }
+  /* 手機：動畫小物縮小，無人機移到右上角避免擋到文字 */
+  .satellite { width: 100px; }
+  .sat-signal { width: 32px; }
+  .drone { width: 84px; }
+  .drone-track { top: 12px; right: 4%; }
+  /* 手機：人像鋪滿整個背景，更淡一點 */
+  .hero-portrait { width: 100%; opacity: calc(var(--portrait-opacity) * 0.45); }
+  .gallery-nav { display: none; }   /* 手機用手指滑就好 */
 }

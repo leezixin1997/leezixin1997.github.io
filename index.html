@@ -31,9 +31,60 @@
   <main>
     <!-- ===== 首頁大標（背景照片：images/hero-bg.jpg，透明度在 style.css 的 --hero-opacity 調整） ===== -->
     <section id="home" class="hero">
+      <!-- ===== 背景人像：images/avatar.jpg，半透明並往左淡出（透明度在 style.css 的 --portrait-opacity 調整） ===== -->
+      <div class="hero-portrait" aria-hidden="true"></div>
+
+      <!-- ===== 動畫小物：衛星、無人機（不要的話整個 hero-decor 區塊刪掉） ===== -->
+      <div class="hero-decor" aria-hidden="true">
+        <!-- 衛星：從左到右緩慢飛過，往下發送訊號 -->
+        <div class="sat-track">
+          <div class="sat-body">
+            <svg class="satellite" viewBox="0 0 200 92" width="150">
+              <g class="sat-panel">
+                <rect x="4" y="30" width="62" height="30" rx="2" />
+                <path d="M24.7 30v30M45.3 30v30M4 45h62" />
+              </g>
+              <g class="sat-panel">
+                <rect x="134" y="30" width="62" height="30" rx="2" />
+                <path d="M154.7 30v30M175.3 30v30M134 45h62" />
+              </g>
+              <path class="sat-strut" d="M66 45h16M118 45h16" />
+              <rect class="sat-core" x="82" y="24" width="36" height="42" rx="4" />
+              <path class="sat-foil" d="M82 38h36M82 52h36M100 24v42" />
+              <path class="sat-strut" d="M100 66v8" />
+              <path class="sat-dish" d="M88 74q12 12 24 0z" />
+              <path class="sat-strut" d="M100 24v-12" />
+              <circle class="sat-led" cx="100" cy="10" r="3" />
+            </svg>
+            <svg class="sat-signal" viewBox="0 0 60 40" width="46">
+              <path d="M12 6q18 14 36 0" />
+              <path d="M6 18q24 18 48 0" />
+              <path d="M0 30q30 22 60 0" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 無人機：在右側盤旋、左右移動 -->
+        <div class="drone-track">
+          <div class="drone-body">
+            <svg class="drone" viewBox="0 0 160 70" width="130">
+              <path class="drone-arm" d="M30 28h100" />
+              <path class="drone-arm thin" d="M30 28v-7M130 28v-7" />
+              <ellipse class="drone-rotor" cx="30" cy="19" rx="24" ry="3" />
+              <ellipse class="drone-rotor" cx="130" cy="19" rx="24" ry="3" />
+              <circle class="drone-hub" cx="30" cy="19" r="3" />
+              <circle class="drone-hub" cx="130" cy="19" r="3" />
+              <rect class="drone-shell" x="56" y="20" width="48" height="18" rx="9" />
+              <circle class="drone-led" cx="98" cy="29" r="2.2" />
+              <path class="drone-arm thin" d="M66 38l-6 18M94 38l6 18M54 56h12M94 56h12" />
+              <path class="drone-arm thin" d="M80 38v4" />
+              <circle class="drone-cam" cx="80" cy="47" r="6" />
+              <circle class="drone-lens" cx="81.5" cy="47" r="2.6" />
+            </svg>
+          </div>
+        </div>
+      </div>
       <div class="container hero-inner">
-        <img src="images/20260524_154507368.jpg" alt="李子昕大頭照" class="avatar protected"
-          onerror="this.style.display='none'">
         <div>
           <h1>你好，我是 <span class="accent">李子昕</span></h1>
           <p class="subtitle">一個博士生 · 一個地理學家 · 一個攝影師</p>
@@ -69,8 +120,7 @@
           </div>
 
           <figure class="about-photo protected-wrap">
-            <img src="images/about.jpg" alt="李子昕的照片" class="protected"
-              onerror="this.parentElement.style.display='none'">
+            <img src="images/about.jpg" alt="李子昕的照片" class="protected" onerror="this.parentElement.style.display='none'">
           </figure>
         </div>
 
@@ -159,43 +209,29 @@
 
         <h3 class="sub-title">學術活動參與 Conferences &amp; Workshops</h3>
         <ul class="timeline compact">
-          <li><span class="time">2026</span><span class="what">Japan Geoscience Union Meeting, Tokyo, JP (poster)</span>
-          </li>
-          <li><span class="time">2024</span><span class="what">Taiwan-Japan-New Zealand Seismic Hazard Assessment
-              Meeting, Kanazawa, JP (poster)</span></li>
-          <li><span class="time">2024</span><span class="what">Annual Conference of Geological Society Located in Taipei
-              &amp; Chinese Taipei Geophysical Society (poster)</span></li>
-          <li><span class="time">2024</span><span class="what">Geography Conference Organizing Committee (oral)</span>
-          </li>
-          <li><span class="time">2023</span><span class="what">Taiwan-Japan-New Zealand Seismic Hazard Assessment
-              Meeting, Napier, NZ (poster)</span></li>
-          <li><span class="time">2023</span><span class="what">The 6th Japan-Taiwan Workshop on Crustal Dynamics
-              (JTWCD6), Nara, JP (oral)</span></li>
-          <li><span class="time">2023</span><span class="what">Annual Conference of Geological Society Located in Taipei
-              &amp; Chinese Taipei Geophysical Society (poster)</span></li>
-          <li><span class="time">2023</span><span class="what">Geography Conference Organizing Committee (oral)</span>
-          </li>
+          <li><span class="time">2026</span><span class="what">Japan Geoscience Union Meeting, Tokyo, JP (poster)</span></li>
+          <li><span class="time">2024</span><span class="what">Taiwan-Japan-New Zealand Seismic Hazard Assessment Meeting, Kanazawa, JP (poster)</span></li>
+          <li><span class="time">2024</span><span class="what">Annual Conference of Geological Society Located in Taipei &amp; Chinese Taipei Geophysical Society (poster)</span></li>
+          <li><span class="time">2024</span><span class="what">Geography Conference Organizing Committee (oral)</span></li>
+          <li><span class="time">2023</span><span class="what">Taiwan-Japan-New Zealand Seismic Hazard Assessment Meeting, Napier, NZ (poster)</span></li>
+          <li><span class="time">2023</span><span class="what">The 6th Japan-Taiwan Workshop on Crustal Dynamics (JTWCD6), Nara, JP (oral)</span></li>
+          <li><span class="time">2023</span><span class="what">Annual Conference of Geological Society Located in Taipei &amp; Chinese Taipei Geophysical Society (poster)</span></li>
+          <li><span class="time">2023</span><span class="what">Geography Conference Organizing Committee (oral)</span></li>
           <li><span class="time">2022</span><span class="what">Taiwan Geoscience Assembly (TGA) (poster)</span></li>
-          <li><span class="time">2022</span><span class="what">Geography Conference Organizing Committee (oral)</span>
-          </li>
-          <li><span class="time">2021</span><span class="what">Annual Conference of Geological Society Located in Taipei
-              &amp; Chinese Taipei Geophysical Society (poster)</span></li>
-          <li><span class="time">2020</span><span class="what">Geography Conference Organizing Committee (poster)</span>
-          </li>
+          <li><span class="time">2022</span><span class="what">Geography Conference Organizing Committee (oral)</span></li>
+          <li><span class="time">2021</span><span class="what">Annual Conference of Geological Society Located in Taipei &amp; Chinese Taipei Geophysical Society (poster)</span></li>
+          <li><span class="time">2020</span><span class="what">Geography Conference Organizing Committee (poster)</span></li>
           <!-- 原本 2020 這一行出現兩次，請確認是否有另一場活動 -->
-          <li><span class="time">2020</span><span class="what">Geography Conference Organizing Committee (poster)</span>
-          </li>
+          <li><span class="time">2020</span><span class="what">Geography Conference Organizing Committee (poster)</span></li>
         </ul>
 
         <h3 class="sub-title">獲獎 Awards</h3>
         <ul class="award-list">
           <li>國立台灣大學勤學獎學金<br><small>Doctoral Students Scholarship, NTU</small></li>
-          <li>國立台灣大學地理環境資源學系正泓拔尖紮根發展基金博士班學生獎學金<br><small>Doctoral Students Scholarship, Dept. of Geography, NTU</small>
-          </li>
+          <li>國立台灣大學地理環境資源學系正泓拔尖紮根發展基金博士班學生獎學金<br><small>Doctoral Students Scholarship, Dept. of Geography, NTU</small></li>
           <li>國立臺灣大學優秀境外學位生續讀獎勵金<br><small>NTU Loyalty Award for Overseas Degree Students</small></li>
           <li>阮維周學術論文獎<br><small>National International Academic Honorary Award</small></li>
-          <li>2023 年地質地物年會學生論文海報 佳作<br><small>Honorable Mention, Poster Session, 2023 Annual Conference of Geological
-              Society Located in Taipei &amp; Chinese Taipei Geophysical Society</small></li>
+          <li>2023 年地質地物年會學生論文海報 佳作<br><small>Honorable Mention, Poster Session, 2023 Annual Conference of Geological Society Located in Taipei &amp; Chinese Taipei Geophysical Society</small></li>
         </ul>
       </div>
     </section>
@@ -204,10 +240,14 @@
     <section id="photography">
       <div class="container">
         <h2>攝影 Photography</h2>
-        <p class="section-intro">用鏡頭記錄地景與生活。<a href="https://www.instagram.com/bunzx_photo/" target="_blank">更多作品在
-            Instagram →</a></p>
+        <p class="section-intro">用鏡頭記錄地景與生活。<a href="https://www.instagram.com/bunzx_photo/" target="_blank">更多作品在 Instagram →</a></p>
         <div class="gallery-filters" id="gallery-filters"></div>
-        <div class="gallery" id="gallery"></div>
+        <div class="gallery-wrap">
+          <button class="gallery-nav prev" id="gallery-prev" aria-label="往左">‹</button>
+          <div class="gallery" id="gallery"></div>
+          <button class="gallery-nav next" id="gallery-next" aria-label="往右">›</button>
+        </div>
+        <p class="gallery-hint">← 拖曳或滑動瀏覽，點照片放大 →</p>
       </div>
     </section>
 
